@@ -1213,3 +1213,26 @@ body {
         transform: translateX(0);
     }
 }
+/* ===================================
+   LOGIN VALIDATION STYLES
+=================================== */
+
+.error-msg {
+    font-size: 11px;
+    color: var(--error);
+    font-weight: 500;
+    min-height: 14px;
+    display: block;
+    margin-top: -2px;
+    padding-left: 2px;
+}
+
+.input-group.has-error .input-wrapper {
+    border-color: var(--error);
+    background: #FEF2F2;
+    box-shadow: 0 0 0 4px rgba(248, 113, 113, 0.10);
+}
+
+.input-group.has-error .input-wrapper > i {
+    color: var(--error);
+}
