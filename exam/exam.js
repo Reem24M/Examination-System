@@ -143,9 +143,6 @@ document.addEventListener('DOMContentLoaded', () => {
        4. DOM ELEMENTS
     --------------------------------- */
     const examScreen = document.getElementById('examScreen');
-    const timeoutScreen = document.getElementById('timeoutScreen');
-    const gradesScreen = document.getElementById('gradesScreen');
-
     const questionText = document.getElementById('questionText');
     const answersList = document.getElementById('answersList');
     const questionNumber = document.getElementById('questionNumber');
@@ -160,8 +157,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const timerDisplay = document.getElementById('timerDisplay');
     const timerBox = document.getElementById('timerBox');
-
-    const reviewList = document.getElementById('reviewList');
 
 
     /* ---------------------------------
@@ -311,15 +306,14 @@ document.addEventListener('DOMContentLoaded', () => {
        8. FINISH HANDLERS
     --------------------------------- */
     
-    // When time runs out, force submission and show results
+    // When time runs out, force submission and redirect to result page
     function handleTimeout() {
         if (examFinished) return;
         
-        // Show a brief alert to let the user know time is up
         alert("Time's up! Your exam has been submitted automatically.");
         
-        // Call the same function used for manual submission
-        finishExam(true); 
+        // Save data and redirect
+        saveAndRedirect(true); 
     }
 
     // Manual submission
@@ -334,139 +328,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (!confirm(confirmMsg)) return;
 
-        finishExam(false);
+        saveAndRedirect(false);
     }
 
-    // Unified function to calculate score, build review, and show grades
-    function finishExam(isTimeout) {
+    // Save exam data to sessionStorage and go to result.html
+    function saveAndRedirect(isTimeout) {
         examFinished = true;
         clearInterval(timerInterval);
 
-        // ---- Calculate score ----
-        let correctCount = 0;
-        userAnswers.forEach((selectedIdx, qIdx) => {
-            if (selectedIdx === null) return;
-            const correctIdx = questions[qIdx].answers.findIndex(a => a.isCorrect);
-            if (selectedIdx === correctIdx) correctCount++;
-        });
+        // Package all necessary data to send to result page
+        const examData = {
+            fullName: fullName,
+            questions: questions,
+            userAnswers: userAnswers,
+            isTimeout: isTimeout
+        };
 
-        const total = questions.length;
-        const wrongCount = total - correctCount;
-        const percentage = Math.round((correctCount / total) * 100);
+        // Save to sessionStorage
+        sessionStorage.setItem('examResults', JSON.stringify(examData));
 
-        // ---- Populate summary ----
-        // If it was a timeout, change the header slightly to reflect that
-        if (isTimeout) {
-            document.getElementById('gradesMessage').textContent =
-                `Time's up, ${fullName}! Your exam was submitted automatically. Here are your results:`;
-        } else {
-            document.getElementById('gradesMessage').textContent =
-                `Well done, ${fullName}! Here are your results:`;
-        }
-        
-        document.getElementById('scoreValue').textContent = correctCount;
-        document.getElementById('scoreTotal').textContent = `/ ${total}`;
-        document.getElementById('scorePercentage').textContent = `${percentage}%`;
-        document.getElementById('correctCount').textContent = correctCount;
-        document.getElementById('wrongCount').textContent = wrongCount;
-
-        // ---- Build answer review ----
-        buildReview();
-
-        // ---- Switch screens ----
-        examScreen.classList.add('hidden');
-        timeoutScreen.classList.add('hidden'); // Ensure timeout screen is hidden
-        gradesScreen.classList.remove('hidden');
-    }
-
-
-    /* ---------------------------------
-       9. BUILD ANSWER REVIEW
-    --------------------------------- */
-    function buildReview() {
-        reviewList.innerHTML = '';
-
-        questions.forEach((q, qIdx) => {
-            const selectedIdx = userAnswers[qIdx];
-            const correctIdx = q.answers.findIndex(a => a.isCorrect);
-
-            // Determine status
-            let status = 'unanswered';
-            if (selectedIdx !== null) {
-                status = selectedIdx === correctIdx ? 'correct' : 'wrong';
-            }
-
-            // Status label
-            let statusHTML = '';
-            if (status === 'correct') {
-                statusHTML = `<span class="review-status-badge correct"><i class="fa-solid fa-check"></i> Correct</span>`;
-            } else if (status === 'wrong') {
-                statusHTML = `<span class="review-status-badge wrong"><i class="fa-solid fa-xmark"></i> Wrong</span>`;
-            } else {
-                statusHTML = `<span class="review-status-badge unanswered"><i class="fa-solid fa-minus"></i> Not Answered</span>`;
-            }
-
-            // Answers HTML
-            let answersHTML = '';
-            q.answers.forEach((ans, ansIdx) => {
-                const isCorrectAnswer = ansIdx === correctIdx;
-                const isUserChoice = ansIdx === selectedIdx;
-
-                let rowClass = '';
-                let iconHTML = '';
-                let labelHTML = '';
-
-                if (isCorrectAnswer && isUserChoice) {
-                    // User picked the right one
-                    rowClass = 'is-correct is-user-correct';
-                    iconHTML = `<div class="answer-icon"><i class="fa-solid fa-check"></i></div>`;
-                    labelHTML = `<span class="row-label">Your Answer</span>`;
-                } else if (isCorrectAnswer) {
-                    // Correct answer, not chosen
-                    rowClass = 'is-correct';
-                    iconHTML = `<div class="answer-icon"><i class="fa-solid fa-check"></i></div>`;
-                    labelHTML = `<span class="row-label">Correct Answer</span>`;
-                } else if (isUserChoice) {
-                    // User's wrong choice
-                    rowClass = 'is-user-wrong';
-                    iconHTML = `<div class="answer-icon"><i class="fa-solid fa-xmark"></i></div>`;
-                    labelHTML = `<span class="row-label">Your Answer</span>`;
-                } else {
-                    // Plain distractor
-                    iconHTML = `<div class="answer-icon" style="background:#E2E8F0;color:#64748B;"><i class="fa-solid fa-minus"></i></div>`;
-                }
-
-                answersHTML += `
-                    <div class="review-answer-row ${rowClass}">
-                        ${iconHTML}
-                        <span>${ans.text}</span>
-                        ${labelHTML}
-                    </div>
-                `;
-            });
-
-            const unansweredNote = (status === 'unanswered')
-                ? `<p class="review-unanswered-note">You did not answer this question.</p>`
-                : '';
-
-            // Final item
-            const item = document.createElement('div');
-            item.className = `review-item ${status}`;
-            item.innerHTML = `
-                <div class="review-question">
-                    <p class="review-question-text">
-                        <strong>Q${qIdx + 1}.</strong> ${q.text}
-                    </p>
-                    ${statusHTML}
-                </div>
-                <div class="review-answers">
-                    ${answersHTML}
-                </div>
-                ${unansweredNote}
-            `;
-
-            reviewList.appendChild(item);
-        });
+        // Redirect to result page
+        window.location.href = '../result/result.html';
     }
 
 
