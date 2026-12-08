@@ -9,31 +9,31 @@ document.addEventListener('DOMContentLoaded', () => {
     --------------------------------- */
     const examData = JSON.parse(sessionStorage.getItem('examResults'));
 
-    // If no data exists (e.g., user navigated directly to result.html), send back
     if (!examData) {
-        window.location.href = 'exam.html';
+        window.location.href = '../login/index.html';
         return;
     }
 
-    const { fullName, questions, userAnswers, isTimeout } = examData;
-
-    // Optional: Clear the data so refreshing doesn't re-trigger (optional, remove if you want refresh to keep results)
-    // sessionStorage.removeItem('examResults');
-
+    const { fullName, questions, userAnswers, isTimeout, previousScore } = examData;
 
     /* ---------------------------------
        2. CALCULATE SCORE
     --------------------------------- */
     let correctCount = 0;
-    userAnswers.forEach((selectedIdx, qIdx) => {
-        if (selectedIdx === null) return;
-        const correctIdx = questions[qIdx].answers.findIndex(a => a.isCorrect);
-        if (selectedIdx === correctIdx) correctCount++;
-    });
+    
+    if (questions && questions.length > 0) {
+        userAnswers.forEach((selectedIdx, qIdx) => {
+            if (selectedIdx === null) return;
+            const correctIdx = questions[qIdx].answers.findIndex(a => a.isCorrect);
+            if (selectedIdx === correctIdx) correctCount++;
+        });
+    } else {
+        correctCount = previousScore || 0;
+    }
 
-    const total = questions.length;
+    const total = (questions && questions.length > 0) ? questions.length : correctCount;
     const wrongCount = total - correctCount;
-    const percentage = Math.round((correctCount / total) * 100);
+    const percentage = total > 0 ? Math.round((correctCount / total) * 100) : 0;
 
 
     /* ---------------------------------
@@ -62,17 +62,20 @@ document.addEventListener('DOMContentLoaded', () => {
     function buildReview() {
         reviewList.innerHTML = '';
 
+        if (!questions || questions.length === 0) {
+            reviewList.innerHTML = '<p style="text-align:center; color:var(--text-light); padding: 20px;">Detailed answer review is not available for this past result.</p>';
+            return;
+        }
+
         questions.forEach((q, qIdx) => {
             const selectedIdx = userAnswers[qIdx];
             const correctIdx = q.answers.findIndex(a => a.isCorrect);
 
-            // Determine status
             let status = 'unanswered';
             if (selectedIdx !== null) {
                 status = selectedIdx === correctIdx ? 'correct' : 'wrong';
             }
 
-            // Status label
             let statusHTML = '';
             if (status === 'correct') {
                 statusHTML = `<span class="review-status-badge correct"><i class="fa-solid fa-check"></i> Correct</span>`;
@@ -82,7 +85,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 statusHTML = `<span class="review-status-badge unanswered"><i class="fa-solid fa-minus"></i> Not Answered</span>`;
             }
 
-            // Answers HTML
             let answersHTML = '';
             q.answers.forEach((ans, ansIdx) => {
                 const isCorrectAnswer = ansIdx === correctIdx;
@@ -93,22 +95,18 @@ document.addEventListener('DOMContentLoaded', () => {
                 let labelHTML = '';
 
                 if (isCorrectAnswer && isUserChoice) {
-                    // User picked the right one
                     rowClass = 'is-correct is-user-correct';
                     iconHTML = `<div class="answer-icon"><i class="fa-solid fa-check"></i></div>`;
                     labelHTML = `<span class="row-label">Your Answer</span>`;
                 } else if (isCorrectAnswer) {
-                    // Correct answer, not chosen
                     rowClass = 'is-correct';
                     iconHTML = `<div class="answer-icon"><i class="fa-solid fa-check"></i></div>`;
                     labelHTML = `<span class="row-label">Correct Answer</span>`;
                 } else if (isUserChoice) {
-                    // User's wrong choice
                     rowClass = 'is-user-wrong';
                     iconHTML = `<div class="answer-icon"><i class="fa-solid fa-xmark"></i></div>`;
                     labelHTML = `<span class="row-label">Your Answer</span>`;
                 } else {
-                    // Plain distractor
                     iconHTML = `<div class="answer-icon" style="background:#E2E8F0;color:#64748B;"><i class="fa-solid fa-minus"></i></div>`;
                 }
 
@@ -125,7 +123,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 ? `<p class="review-unanswered-note">You did not answer this question.</p>`
                 : '';
 
-            // Final item
             const item = document.createElement('div');
             item.className = `review-item ${status}`;
             item.innerHTML = `
@@ -146,5 +143,23 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     buildReview();
+
+
+    /* ---------------------------------
+       5. LOGOUT FUNCTIONALITY
+    --------------------------------- */
+    const logoutBtn = document.getElementById('logoutBtn');
+    
+    logoutBtn.addEventListener('click', () => {
+        // Ask for confirmation (optional, but good practice)
+        const confirmLogout = confirm('Are you sure you want to log out?');
+        if (!confirmLogout) return;
+
+        // Clear all session storage data
+        sessionStorage.clear();
+
+        // Redirect to login page
+        window.location.href = '../login/index.html';
+    });
 
 });

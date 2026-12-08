@@ -1591,3 +1591,20 @@ body {
         font-size: 14px;
     }
 }
+
+/* ===================================
+   LOGOUT BUTTON (Optional Danger Style)
+=================================== */
+.result-button#logoutBtn {
+    background: var(--error);
+    box-shadow: 0 5px 15px rgba(248, 113, 113, 0.25);
+    border: none;
+    width: 100%;
+    max-width: 260px;
+    margin: 0 auto;
+}
+
+.result-button#logoutBtn:hover {
+    background: #EF4444; /* Darker red */
+    box-shadow: 0 10px 25px rgba(248, 113, 113, 0.35);
+}
