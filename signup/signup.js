@@ -135,22 +135,52 @@ confirmInput.addEventListener("input", function () {
   if (confirmInput.classList.contains("invalid")) checkConfirm();
 });
 
+function saveUser(firstname, lastname, email, password) {
+  
+  let users = JSON.parse(localStorage.getItem("users")) || [];
+
+  const emailExists = users.some(function (user) {
+    return user.email === email;
+  });
+
+  if (emailExists) {
+    setError("email", "This email is already registered.");
+    return false;
+  }
+
+  const newUser = {
+    firstname: firstname,
+    lastname: lastname,
+    email: email,
+    password: password,
+    hasTakenExam: false,
+  };
+
+  users.push(newUser);
+  localStorage.setItem("users", JSON.stringify(users));
+  return true;
+}
+
 document.getElementById("signupForm").addEventListener("submit", function (event) {
   event.preventDefault();
 
-  const firstname = checkFirstname();
-  const lastname = checkLastname();
-  const email = checkEmail();
-  const password = checkPassword();
-  const confirm = checkConfirm();
+  const firstnameOk = checkFirstname();
+  const lastnameOk = checkLastname();
+  const emailOk = checkEmail();
+  const passwordOk = checkPassword();
+  const confirmOk = checkConfirm();
 
-  if (firstname && lastname && email && password && confirm) {
-    alert("Account created successfully! (demo)");
-    this.reset();
-    setError("firstname", "");
-    setError("lastname", "");
-    setError("email", "");
-    setError("password", "");
-    setError("confirm", "");
+  if (!(firstnameOk && lastnameOk && emailOk && passwordOk && confirmOk)) {
+    return;
   }
+
+  const firstname = firstnameInput.value.trim();
+  const lastname = lastnameInput.value.trim();
+  const email = emailInput.value.trim();
+  const password = passwordInput.value;
+
+  const saved = saveUser(firstname, lastname, email, password);
+  if (!saved) return;
+
+  window.location.href = "../login/login.html";
 });
