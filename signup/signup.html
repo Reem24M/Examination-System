@@ -1,11 +1,97 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Examly · Sign Up</title>
+    <link rel="stylesheet" href="signup.css" />
 </head>
+
 <body>
-    this is signup page
+
+    <div class="split">
+
+        <div class="left">
+            <div class="logo">Exam<span>ly.</span></div>
+            <h2>Your journey to success starts here.</h2>
+            <p>Join thousands of students taking exams online — secure, simple, instant.</p>
+        </div>
+
+        <div class="right">
+            <div class="form-box">
+
+                <h1>Create account</h1>
+                <p class="subtitle">It only takes a minute.</p>
+
+                <form id="signupForm" novalidate>
+
+                    <div class="row">
+                        <div class="field">
+                            <label for="firstname">First name</label>
+                            <input type="text" id="firstname" name="firstname" placeholder="John" />
+                            <small class="error" id="err-firstname"></small>
+                        </div>
+                        <div class="field">
+                            <label for="lastname">Last name</label>
+                            <input type="text" id="lastname" name="lastname" placeholder="Doe" />
+                            <small class="error" id="err-lastname"></small>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="email">Email address</label>
+                        <input type="email" id="email" name="email" placeholder="you@example.com" />
+                        <small class="error" id="err-email"></small>
+                    </div>
+
+                    <div class="field">
+                        <label for="password">Password</label>
+                        <div class="pw-wrap">
+                            <input type="password" id="password" name="password" placeholder="Create a password" />
+                            <button type="button" class="eye" onclick="togglePassword('password', this)"
+                                aria-label="Show password">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                            </button>
+                        </div>
+                        <small class="error" id="err-password"></small>
+                    </div>
+
+                    <div class="field">
+                        <label for="confirm">Confirm password</label>
+                        <div class="pw-wrap">
+                            <input type="password" id="confirm" name="confirm" placeholder="Confirm your password" />
+                            <button type="button" class="eye" onclick="togglePassword('confirm', this)"
+                                aria-label="Show password">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                            </button>
+                        </div>
+                        <small class="error" id="err-confirm"></small>
+                    </div>
+
+                    <button type="submit" class="btn">Create Account</button>
+
+                </form>
+
+                <p class="login-link">
+                    Already have an account? <a href="../login/login.html">Log in</a>
+                </p>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script src="signup.js"></script>
+
 </body>
+
 </html>
