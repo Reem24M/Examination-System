@@ -16,18 +16,31 @@
 
             <div class="hero-content">
 
-                <span class="welcome-tag">WELCOME TO EXAMLY</span>
+                <span class="welcome-tag" id="welcomeTag">WELCOME TO EXAMLY</span>
 
                 <h1>Exam<span>ly.</span></h1>
 
-                <p class="tagline">
+                <p class="tagline" id="tagline">
                     Your journey to success starts here.
                     Take exams online — secure, simple, instant.
                 </p>
 
-                <div class="buttons">
+                <div class="buttons" id="guestButtons">
                     <a href="pages/login/login.html" class="btn login">Get Started</a>
                     <a href="pages/signup/signup.html" class="btn signup">Sign Up</a>
+                </div>
+
+                <div class="logged-in" id="userArea" style="display: none;">
+
+                    <p class="user-name" id="userName"></p>
+
+                    <div class="buttons">
+                        <a href="pages/exam-intro/exam-intro.html" class="btn login" id="examBtn">
+                            Start Your Exam
+                        </a>
+                        <button type="button" class="btn logout" id="logoutBtn">Logout</button>
+                    </div>
+
                 </div>
 
             </div>
@@ -40,6 +53,8 @@
         </div>
 
     </section>
+
+    <script src="index.js"></script>
 
 </body>
 
