@@ -1,11 +1,164 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Examly · Login</title>
+
+    <link rel="stylesheet" href="login.css" />
 </head>
+
 <body>
-    this is login page
+
+    <div class="split">
+
+        <!-- LEFT SECTION -->
+        <div class="left">
+            <video class="bg-video" autoplay muted loop playsinline>
+                <source src="../assests/background_video_seamless.mp4" type="video/mp4">
+            </video>
+            <div class="video-overlay"></div>
+            <div class="left-content">
+
+                <div class="logo">
+                    Exam<span>ly.</span>
+                </div>
+
+                <div class="hero-text">
+
+                    <span class="welcome-tag">WELCOME TO EXAMLY</span>
+
+                    <h2>
+                        Welcome back to your learning journey.
+                    </h2>
+
+                    <p>
+                        Your journey to success continues here.
+                        Stay focused, keep learning, and achieve
+                        your goals with Examly.
+                    </p>
+
+                </div>
+
+                <div class="hero-footer">
+
+                    <span class="line"></span>
+
+                    <p>Learn. Practice. Succeed.</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT SECTION -->
+        <div class="right">
+
+            <div class="form-box">
+
+                <h1>Welcome back!</h1>
+
+                <p class="subtitle">
+                    Log in to your account to continue.
+                </p>
+
+
+                <form id="loginForm" novalidate>
+
+                    <!-- EMAIL -->
+                    <div class="field">
+
+                        <label for="email">
+                            Email address
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="you@example.com"
+                        />
+
+                        <small class="error" id="err-email"></small>
+
+                    </div>
+                    <div class="field">
+
+                        <label for="password">
+                            Password
+                        </label>
+
+                        <div class="pw-wrap">
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Enter your password"
+                            />
+
+                            <button
+                                type="button"
+                                class="eye"
+                                onclick="togglePassword('password', this)"
+                                aria-label="Show password"
+                            >
+
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                >
+
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+
+                                    <circle cx="12" cy="12" r="3"></circle>
+
+                                </svg>
+
+                            </button>
+
+                        </div>
+
+                        <small class="error" id="err-password"></small>
+
+                    </div>
+                    <!-- LOGIN BUTTON -->
+                    <button type="submit" class="btn">
+                        Log In
+                    </button>
+
+                </form>
+
+
+                <!-- SIGNUP LINK -->
+                <p class="login-link">
+
+                    Don't have an account?
+
+                    <a href="../signup/signup.html">
+                        Sign up
+                    </a>
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script src="login.js"></script>
+
 </body>
+
 </html>
