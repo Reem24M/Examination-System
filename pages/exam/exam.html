@@ -4,11 +4,168 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+
+    <title>Examly · Exam Time</title>
+
+    <link rel="stylesheet" href="exam.css">
 </head>
 
 <body>
-    this is exam page
+
+    <main class="page">
+
+        <!-- Decorative Elements -->
+        <div class="decoration star star-one">✳</div>
+        <div class="decoration star star-two">✦</div>
+        <div class="decoration star star-three">✧</div>
+
+        <div class="sticker sticker-top">
+            <span>CMYK</span>
+            <span>MAKE IT</span>
+            <strong>POP!</strong>
+        </div>
+
+        <div class="sticker sticker-left">
+            ALL YOU
+            <strong>CAN DO!</strong>
+        </div>
+
+        <div class="sticker sticker-right">
+            ✦ STAY FOCUSED ✦
+        </div>
+
+
+        <!-- Main Paper -->
+        <section class="paper">
+
+            <div class="paper-content">
+
+                <!-- Header -->
+                <header class="paper-header">
+
+                    <div class="logo">
+                        Exam<span>ly.</span>
+                    </div>
+
+                    <div class="exam-tag">
+                        YOUR EXAM SPACE
+                    </div>
+
+                </header>
+
+
+                <!-- Main Heading -->
+                <div class="hero">
+
+                    <div class="small-label">
+                        ✦ LET'S DO THIS ✦
+                    </div>
+
+                    <h1>
+                        Ready To<br>
+                        Test Your<br>
+                        Knowledge?
+                    </h1>
+
+                    <p class="subtitle">
+                        Think smart. Stay focused. Give it your best!
+                    </p>
+
+                </div>
+
+
+                <!-- Question Section -->
+                <div class="question-section">
+
+                    <div class="question-meta">
+
+                        <span>QUESTION 01</span>
+
+                        <span class="time">
+                            ◷ 30:00
+                        </span>
+
+                    </div>
+
+                    <h2>
+                        What is the correct definition of JavaScript?
+                    </h2>
+
+                    <p class="instruction">
+                        Choose one answer below.
+                    </p>
+
+
+                    <!-- Options -->
+                    <div class="answers">
+
+                        <label class="answer">
+                            <input type="radio" name="answer" value="a">
+
+                            <span class="answer-letter">A</span>
+
+                            <span>A programming language</span>
+                        </label>
+
+
+                        <label class="answer">
+                            <input type="radio" name="answer" value="b">
+
+                            <span class="answer-letter">B</span>
+
+                            <span>A database management system</span>
+                        </label>
+
+
+                        <label class="answer">
+                            <input type="radio" name="answer" value="c">
+
+                            <span class="answer-letter">C</span>
+
+                            <span>A styling language</span>
+                        </label>
+
+
+                        <label class="answer">
+                            <input type="radio" name="answer" value="d">
+
+                            <span class="answer-letter">D</span>
+
+                            <span>An operating system</span>
+                        </label>
+
+                    </div>
+
+
+                    <!-- Bottom -->
+                    <div class="paper-footer">
+
+                        <span class="question-progress">
+                            01 / 20
+                        </span>
+
+                        <button class="next-btn" type="button">
+                            →
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Outside Decorations -->
+        <div class="floating-circle circle-one"></div>
+        <div class="floating-circle circle-two"></div>
+
+        <div class="bottom-caption">
+            THINK • ANSWER • SUCCEED
+        </div>
+
+    </main>
     <script src="../../js/questions.js"></script>
     <script src="./exam.js"></script>
 </body>
