@@ -1,11 +1,130 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Examly | Your Result</title>
+
+  <link rel="stylesheet" href="result.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
+
 <body>
-    this is result page
+
+  <main class="result-container">
+
+    <div class="result-paper">
+
+      
+      <header class="top-bar">
+        <a href="#" class="logo">examly<span>.</span></a>
+        <div class="result-label">EXAM RESULTS</div>
+      </header>
+
+      
+      <div class="result-content">
+
+        
+        <section class="score-section">
+
+          <div class="section-tag">
+            ✦ YOUR PERFORMANCE
+          </div>
+
+          <h1>Well Done!</h1>
+
+          <p class="score-description">
+            You've completed your exam. Here's how you did!
+          </p>
+          <div class="score-circle">
+            <div class="circle-inner">
+              <span class="score-number" id="percentage">80%</span>
+              <span class="score-text">YOUR SCORE</span>
+            </div>
+          </div>
+          <div class="score-details">
+
+            <div class="detail-card correct-card">
+              <span class="detail-icon">✓</span>
+
+              <div>
+                <strong id="correctCount">8</strong>
+                <small>Correct</small>
+              </div>
+            </div>
+
+            <div class="detail-card wrong-card">
+              <span class="detail-icon">✕</span>
+
+              <div>
+                <strong id="wrongCount">2</strong>
+                <small>Incorrect</small>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="total-questions">
+            Total Questions:
+            <strong id="totalCount">10</strong>
+          </div>
+
+          <div class="result-message" id="resultMessage">
+            Amazing work! Keep it up!
+          </div>
+          <button class="logout-btn" id="logoutBtn">
+            Log Out <span>↗</span>
+          </button>
+
+        </section>
+        <section class="answers-section">
+
+          <div class="answers-header">
+
+            <div>
+              <span class="section-tag">
+                ✦ REVIEW TIME
+              </span>
+
+              <h2>Your Answers</h2>
+
+              <p>
+                Let's see how you answered each question.
+              </p>
+            </div>
+
+            <div class="answers-count" id="answersCount">
+              10 Qs
+            </div>
+
+          </div>
+          <div class="answers-list" id="answersList">
+          </div>
+
+        </section>
+
+      </div>
+      <footer class="paper-footer">
+        <span>EXAMLY — LEARN. PRACTICE. GROW.</span>
+        <span>✦ KEEP MOVING FORWARD</span>
+      </footer>
+      <div class="sticker sticker-star">✳</div>
+      <div class="sticker sticker-smile">☺</div>
+      <div class="sticker sticker-sparkle">✦</div>
+
+    </div>
+    <div class="outside-star star-one">✦</div>
+    <div class="outside-star star-two">✧</div>
+
+  </main>
+
+  <script src="result.js"></script>
+
 </body>
 </html>
