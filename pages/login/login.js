@@ -1,56 +1,95 @@
+function togglePassword(id, btn) {
+  const input = document.getElementById(id);
+  const isHidden = input.type === "password";
+  input.type = isHidden ? "text" : "password";
+  btn.classList.toggle("on", isHidden);
+}
 
-var form = document.getElementById("loginForm");
+function setError(id, message) {
+  const input = document.getElementById(id);
+  const errorText = document.getElementById("err-" + id);
+  errorText.textContent = message;
+  if (message === "") {
+    input.classList.remove("invalid");
+  } else {
+    input.classList.add("invalid");
+  }
+}
 
-form.addEventListener("submit", (e) => {
-    e.preventDefault();
+function checkEmail() {
+  const value = document.getElementById("email").value.trim();
+  if (value === "") {
+    setError("email", "Email is required.");
+    return false;
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+    setError("email", "Enter a valid email address.");
+    return false;
+  }
+  setError("email", "");
+  return true;
+}
 
-    var email = document.getElementById("email").value.trim();
-    var password = document.getElementById("password").value;
+function checkPassword() {
+  const value = document.getElementById("password").value;
+  if (value === "") {
+    setError("password", "Password is required.");
+    return false;
+  }
+  if (value.length < 8) {
+    setError("password", "Password must be at least 8 characters.");
+    return false;
+  }
+  setError("password", "");
+  return true;
+}
 
-    var emailError = document.getElementById("err-email");
-    var passwordError = document.getElementById("err-password");
+const emailInput = document.getElementById("email");
+const passwordInput = document.getElementById("password");
 
-    emailError.textContent = "";
-    passwordError.textContent = "";
+emailInput.addEventListener("blur", checkEmail);
+passwordInput.addEventListener("blur", checkPassword);
 
-    let isValid = true;
+emailInput.addEventListener("input", function () {
+  if (emailInput.classList.contains("invalid")) checkEmail();
+});
+passwordInput.addEventListener("input", function () {
+  if (passwordInput.classList.contains("invalid")) checkPassword();
+});
 
-    if (!email) {
-        emailError.textContent = "Email is required";
-        isValid = false;
-    } else if (!document.getElementById("email").validity.valid) {
-        emailError.textContent = "Please enter a valid email";
-        isValid = false;
-    }
+function findUser(email, password) {
+  const users = JSON.parse(localStorage.getItem("users")) || [];
 
-    
-    if (!password) {
-        passwordError.textContent = "Password is required";
-        isValid = false;
-    } else if (password.length < 8) {
-        passwordError.textContent = "Password must be at least 8 characters";
-        isValid = false;
-    }
-
-    if (!isValid) return;
-
-   
-    var users = JSON.parse(localStorage.getItem("users")) || [];
-
-    const user = users.find(user =>
-        user.email.toLowerCase() === email.toLowerCase() &&
-        user.password === password
+  const user = users.find(function (u) {
+    return (
+      u.email.toLowerCase() === email.toLowerCase() &&
+      u.password === password
     );
+  });
 
-    if (!user) {
-        passwordError.textContent = "Invalid Email or Password";
-        return;
-    }
+  return user || null;
+}
 
-    sessionStorage.setItem("token", true);
-    sessionStorage.setItem("user", JSON.stringify(user));
+document.getElementById("loginForm").addEventListener("submit", function (event) {
+  event.preventDefault();
 
-    alert("Login Successfully");
+  const emailOk = checkEmail();
+  const passwordOk = checkPassword();
 
-window.location.href = "../exam-intro/exam-intro.html";
+  if (!(emailOk && passwordOk)) return;
+
+  const email = emailInput.value.trim();
+  const password = passwordInput.value;
+
+  const user = findUser(email, password);
+
+  if (!user) {
+    setError("password", "Invalid email or password.");
+    return;
+  }
+
+  sessionStorage.setItem("token", "true");
+  sessionStorage.setItem("user", JSON.stringify(user));
+
+  window.location.href = "../exam-intro/exam-intro.html";
 });
