@@ -52,5 +52,5 @@ form.addEventListener("submit", (e) => {
 
     alert("Login Successfully");
 
-window.location.href = "../exam/exam.html";
+window.location.href = "../exam-intro/exam-intro.html";
 });

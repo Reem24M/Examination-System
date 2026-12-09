@@ -1,71 +1,102 @@
 
-/* =========================
-   GLOBAL
-========================= */
-
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 :root {
-    --purple-light: #B83DDB;
+    --blue: #4565E8;
+    --dark-blue: #2947C8;
+    --cream: #FFF9E9;
+    --purple: #B83DDB;
     --purple-dark: #7625C7;
     --lime: #D6FF3F;
+    --ink: #20213B;
+    --gray: #858292;
+    --border: #E8E1D5;
     --white: #FFFFFF;
-    --background: #F8F7FA;
-    --text: #171326;
-    --gray: #777481;
-    --border: #E4E0EA;
     --error: #E5484D;
 }
-
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
-
 body {
-    font-family: Arial, sans-serif;
-    background: var(--background);
-    color: var(--text);
-}
+    min-height: 100vh;
+    padding: 35px 25px;
 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--blue);
+    color: var(--ink);
+
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
 a {
     text-decoration: none;
     color: inherit;
 }
-
-/* =========================
-   MAIN LAYOUT
-========================= */
-
-.split {
-    display: flex;
-    min-height: 100vh;
+button,
+input {
+    font: inherit;
 }
+.split {
+    width: 100%;
+    max-width: 1200px;
+    min-height: 680px;
 
-/* =========================
-   LEFT SECTION
-========================= */
-
-.left {
-    flex: 1;
+    display: flex;
     position: relative;
-    background: linear-gradient(
-        135deg,
-        var(--purple-light),
-        var(--purple-dark)
+    overflow: hidden;
+
+    background: var(--cream);
+
+    box-shadow: 12px 14px 0 rgba(24, 39, 112, 0.2);
+
+    clip-path: polygon(
+        0% 2%, 4% 0%, 8% 2%, 12% 0%,
+        16% 2%, 20% 0%, 24% 2%, 28% 0%,
+        32% 2%, 36% 0%, 40% 2%, 44% 0%,
+        48% 2%, 52% 0%, 56% 2%, 60% 0%,
+        64% 2%, 68% 0%, 72% 2%, 76% 0%,
+        80% 2%, 84% 0%, 88% 2%, 92% 0%,
+        96% 2%, 100% 0%,
+        98% 10%, 100% 20%, 98% 30%,
+        100% 40%, 98% 50%, 100% 60%,
+        98% 70%, 100% 80%, 98% 90%,
+        100% 100%,
+        96% 98%, 92% 100%, 88% 98%,
+        84% 100%, 80% 98%, 76% 100%,
+        72% 98%, 68% 100%, 64% 98%,
+        60% 100%, 56% 98%, 52% 100%,
+        48% 98%, 44% 100%, 40% 98%,
+        36% 100%, 32% 98%, 28% 100%,
+        24% 98%, 20% 100%, 16% 98%,
+        12% 100%, 8% 98%, 4% 100%,
+        0% 98%, 2% 90%, 0% 80%,
+        2% 70%, 0% 60%, 2% 50%,
+        0% 40%, 2% 30%, 0% 20%,
+        2% 10%
     );
 
-    color: var(--white);
-    padding: 60px 50px;
+    animation: cardAppear 0.7s ease both;
+}
+.left {
+    flex: 1;
+    min-width: 0;
+
+    position: relative;
+    overflow: hidden;
+
+    padding: 55px 50px;
 
     display: flex;
     flex-direction: column;
     justify-content: center;
 
-    overflow: hidden;
+    background: var(--cream);
+    color: var(--ink);
 }
-
-/* Background Video */
-
 .bg-video {
     position: absolute;
     inset: 0;
@@ -74,93 +105,88 @@ a {
     height: 100%;
 
     object-fit: cover;
-    opacity: 0.75;
+
+    /* Keep video subtle */
+    opacity: 0.06;
+    filter: grayscale(100%);
 }
-
-/* Video Overlay */
-
 .video-overlay {
     position: absolute;
     inset: 0;
 
-    background: linear-gradient(
-        135deg,
-        rgba(184, 61, 219, 0.55),
-        rgba(118, 37, 199, 0.65)
-    );
-
     z-index: 1;
+
+    background: rgba(255, 249, 233, 0.88);
 }
-
-/* Left Content */
-
 .left-content {
     position: relative;
     z-index: 2;
 
     height: 100%;
+    min-height: 560px;
 
     display: flex;
     flex-direction: column;
     justify-content: space-between;
 }
-
-/* Logo */
-
-.logo {
-    font-size: 2rem;
+.left .logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 32px;
     font-weight: 800;
-    margin-bottom: 40px;
-    color: var(--white);
-}
 
-.logo span {
+    color: var(--blue);
+    margin-bottom: 40px;
+}
+.left .logo span {
     color: var(--lime);
 }
-
-/* Hero Text */
-
 .hero-text {
-    max-width: 440px;
+    max-width: 430px;
     margin: auto 0;
 }
-
 .welcome-tag {
     display: inline-block;
 
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 2px;
+    padding: 9px 15px;
+    margin-bottom: 25px;
 
-    color: var(--lime);
-    margin-bottom: 20px;
-}
+    background: rgba(214, 255, 63, 0.2);
+    border: 1px solid rgba(180, 210, 40, 0.35);
+    border-radius: 30px;
 
-.hero-text h2 {
-    font-size: 2.8rem;
+    color: #758D00;
+
+    font-size: 10px;
     font-weight: 800;
-    line-height: 1.2;
+    letter-spacing: 1.5px;
+}
+.hero-text h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(32px, 4vw, 47px);
+    font-weight: 800;
+    line-height: 1.15;
 
-    margin-bottom: 20px;
-    color: var(--white);
+    letter-spacing: -1.5px;
+
+    color: var(--ink);
+    margin-bottom: 22px;
 }
 
 .hero-text p {
-    font-size: 1rem;
-    color: rgba(255, 255, 255, 0.85);
-
     max-width: 390px;
-    line-height: 1.8;
+
+    font-size: 14px;
+    line-height: 1.9;
+
+    color: var(--gray);
 }
-
-/* Footer */
-
 .hero-footer {
     display: flex;
     align-items: center;
     gap: 12px;
-}
 
+    margin-top: 40px;
+}
 .hero-footer .line {
     width: 35px;
     height: 3px;
@@ -168,280 +194,306 @@ a {
     background: var(--lime);
     border-radius: 5px;
 }
-
 .hero-footer p {
-    color: var(--lime);
+    color: #758D00;
 
-    font-size: 0.85rem;
-    font-weight: 600;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
 }
+.left::after {
+    content: "✳";
 
-/* =========================
-   RIGHT SECTION
-========================= */
+    position: absolute;
+    z-index: 2;
 
+    right: 40px;
+    top: 130px;
+
+    color: var(--lime);
+    font-size: 48px;
+
+    animation: rotateSticker 8s linear infinite;
+}
 .right {
     flex: 1;
+    min-width: 0;
+
+    position: relative;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    padding: 40px 24px;
-    background: var(--background);
+    padding: 55px 50px;
+
+    background: var(--cream);
 }
-
-/* Form Box */
-
 .form-box {
     width: 100%;
     max-width: 420px;
-}
 
+    position: relative;
+    z-index: 2;
+
+    animation: formAppear 0.8s ease both;
+}
 .form-box h1 {
-    font-size: 1.9rem;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 40px;
     font-weight: 800;
 
-    margin-bottom: 8px;
-    color: var(--text);
-}
+    letter-spacing: -1.5px;
 
+    color: var(--ink);
+    margin-bottom: 10px;
+}
 .subtitle {
-    font-size: 0.9rem;
+    font-size: 13px;
+    line-height: 1.7;
+
     color: var(--gray);
-
-    margin-bottom: 32px;
+    margin-bottom: 35px;
 }
-
-/* =========================
-   FORM
-========================= */
-
 form {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 22px;
 }
-
 .field {
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    gap: 9px;
     flex: 1;
 }
-
 .field label {
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--text);
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--ink);
 }
-
 .field input {
     width: 100%;
-
-    padding: 14px;
-
+    padding: 15px 16px;
     border: 1.5px solid var(--border);
-    border-radius: 10px;
-
-    font-size: 0.9rem;
-
+    border-radius: 8px;
     background: var(--white);
-    color: var(--text);
-
+    color: var(--ink);
+    font-size: 13px;
     outline: none;
     transition: 0.25s ease;
 }
-
 .field input::placeholder {
     color: #AAA5B3;
 }
-
 .field input:focus {
-    border-color: var(--purple-light);
-    box-shadow: 0 0 0 3px rgba(184, 61, 219, 0.1);
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(69, 101, 232, 0.12);
 }
-
 .field input.invalid {
     border-color: var(--error);
 }
-
-/* Error */
-
 .error {
-    font-size: 0.75rem;
-    color: var(--error);
     min-height: 14px;
+
+    color: var(--error);
+    font-size: 11px;
 }
-
-/* =========================
-   PASSWORD
-========================= */
-
 .pw-wrap {
     position: relative;
 }
-
 .pw-wrap input {
-    padding-right: 46px;
+    padding-right: 48px;
 }
-
 .eye {
     position: absolute;
 
     top: 50%;
-    right: 12px;
-
+    right: 14px;
     transform: translateY(-50%);
-
     width: 26px;
     height: 26px;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     background: transparent;
     border: none;
-
-    cursor: pointer;
-
     color: #999;
     padding: 0;
-
+    cursor: pointer;
     transition: color 0.2s ease;
 }
-
 .eye:hover,
 .eye.on {
-    color: var(--purple-dark);
+    color: var(--blue);
 }
-
 .eye svg {
     width: 20px;
     height: 20px;
 }
-
-/* =========================
-   FORGOT PASSWORD
-========================= */
-
-.forgot-password {
-    text-align: right;
-    margin-top: -8px;
-}
-
-.forgot-password a {
-    font-size: 0.82rem;
-    color: var(--purple-dark);
-    font-weight: 700;
-
-    transition: 0.2s ease;
-}
-
-.forgot-password a:hover {
-    color: var(--purple-light);
-}
-
-/* =========================
-   LOGIN BUTTON
-========================= */
-
 .btn {
-    margin-top: 5px;
-
-    padding: 14px;
-
+    width: 100%;
+    margin-top: 7px;
+    padding: 15px 20px;
     background: var(--lime);
-    color: var(--purple-dark);
-
-    border: none;
-    border-radius: 10px;
-
-    font-size: 1rem;
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    border-radius: 8px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px;
     font-weight: 800;
-
     cursor: pointer;
+    box-shadow: 5px 5px 0 var(--ink);
     transition: 0.25s ease;
 }
-
 .btn:hover {
-    background: #c5ef25;
-    transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(118, 37, 199, 0.12);
+    background: #C8F52F;
+    transform: translate(3px, 3px);
+    box-shadow: 2px 2px 0 var(--ink);
 }
-
 .btn:active {
-    transform: scale(0.98);
+    transform: translate(4px, 4px);
+    box-shadow: 1px 1px 0 var(--ink);
 }
-
-/* =========================
-   SIGNUP LINK
-========================= */
-
 .login-link {
-    margin-top: 25px;
-
+    margin-top: 28px;
     text-align: center;
-
-    font-size: 0.85rem;
+    font-size: 12px;
     color: var(--gray);
 }
-
 .login-link a {
-    color: var(--purple-dark);
-    font-weight: 700;
+    color: var(--purple);
+    font-weight: 800;
+    transition: 0.2s ease;
 }
-
 .login-link a:hover {
-    color: var(--purple-light);
+    color: var(--blue);
+}
+.right::after {
+    content: "✦";
+    position: absolute;
+    right: 9%;
+    bottom: 13%;
+    color: var(--purple);
+    font-size: 35px;
+    pointer-events: none;
+    animation: floatSticker 3s ease-in-out infinite;
+}
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px) rotate(1deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) rotate(0);
+    }
+}
+@keyframes formAppear {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+@keyframes floatSticker {
+    0%, 100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -12px;
+    }
 }
 
-/* =========================
-   RESPONSIVE
-========================= */
+@keyframes rotateSticker {
+    to {
+        rotate: 360deg;
+    }
+}
+@media (max-width: 900px) {
 
-@media (max-width: 800px) {
+    body {
+        padding: 25px 15px;
+    }
 
     .split {
+        max-width: 700px;
         flex-direction: column;
     }
 
     .left {
-        min-height: 300px;
-        padding: 35px 24px;
+        min-height: 350px;
+        padding: 35px;
+    }
+    .left-content {
+        min-height: 280px;
+    }
+
+    .hero-text h2 {
+        font-size: 34px;
+    }
+
+    .right {
+        padding: 45px 35px;
+    }
+
+    .form-box {
+        max-width: 450px;
+    }
+}
+
+@media (max-width: 500px) {
+
+    body {
+        padding: 15px 10px;
+    }
+
+    .split {
+        min-height: auto;
+    }
+
+    .left {
+        min-height: 310px;
+        padding: 30px 25px;
     }
 
     .left-content {
-        min-height: 230px;
+        min-height: 250px;
     }
 
-    .logo {
+    .left .logo {
+        font-size: 27px;
         margin-bottom: 20px;
     }
 
     .hero-text h2 {
-        font-size: 2rem;
+        font-size: 29px;
     }
 
     .hero-text p {
-        font-size: 0.9rem;
+        font-size: 12px;
     }
 
     .right {
-        padding: 40px 24px;
-    }
-
-}
-
-@media (max-width: 400px) {
-
-    .hero-text h2 {
-        font-size: 1.7rem;
+        padding: 40px 25px;
     }
 
     .form-box h1 {
-        font-size: 1.6rem;
+        font-size: 31px;
     }
 
+    .subtitle {
+        font-size: 12px;
+        margin-bottom: 25px;
+    }
+
+    .left::after {
+        right: 20px;
+        top: 100px;
+        font-size: 35px;
+    }
 }
