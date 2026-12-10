@@ -57,18 +57,45 @@ passwordInput.addEventListener("input", function () {
   if (passwordInput.classList.contains("invalid")) checkPassword();
 });
 
+
 function findUser(email, password) {
-  const users = JSON.parse(localStorage.getItem("users")) || [];
+  const storedUsers = localStorage.getItem("users");
+
+  if (!storedUsers) {
+    console.log("No users found in localStorage");
+    return null;
+  }
+
+  let users;
+
+  try {
+    users = JSON.parse(storedUsers);
+  } catch (error) {
+    console.error("Invalid users data:", error);
+    return null;
+  }
+
+  if (!Array.isArray(users)) {
+    console.error("Users data is not an array:", users);
+    return null;
+  }
+
+  console.log("Stored users:", users);
+
+  const normalizedEmail = email.trim().toLowerCase();
 
   const user = users.find(function (u) {
     return (
-      u.email.toLowerCase() === email.toLowerCase() &&
+      u.email?.trim().toLowerCase() === normalizedEmail &&
       u.password === password
     );
   });
 
+  console.log("Matched user:", user);
+
   return user || null;
 }
+
 
 document.getElementById("loginForm").addEventListener("submit", function (event) {
   event.preventDefault();
@@ -84,12 +111,12 @@ document.getElementById("loginForm").addEventListener("submit", function (event)
   const user = findUser(email, password);
 
   if (!user) {
-    setError("password", "Invalid email or password.");
+    alert("Invalid email or password.");
     return;
   }
 
   sessionStorage.setItem("token", "true");
   sessionStorage.setItem("user", JSON.stringify(user));
 
-  window.location.href = "../exam-intro/exam-intro.html";
+  window.location.replace("../../index.html");
 });
