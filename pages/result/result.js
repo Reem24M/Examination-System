@@ -152,7 +152,6 @@ examResults.forEach((item, index) => {
   answersList.appendChild(card);
 });
 
-// Retry exam
-function retryExam() {
-  window.location.href = "exam-intro.html";
+if (sessionStorage.getItem("token") !== "true") {
+  window.location.replace("../login/login.html");
 }
