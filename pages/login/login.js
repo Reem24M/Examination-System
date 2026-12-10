@@ -1,3 +1,7 @@
+if (sessionStorage.getItem("token") === "true") {
+  window.location.replace("../../index.html");
+}
+
 function togglePassword(id, btn) {
   const input = document.getElementById(id);
   const isHidden = input.type === "password";

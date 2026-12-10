@@ -1,3 +1,6 @@
+if (sessionStorage.getItem("token") !== "true" || !sessionStorage.getItem("user")) {
+  window.location.replace("../login/login.html");
+}
 
 const examResults = [
   {
@@ -151,7 +154,3 @@ examResults.forEach((item, index) => {
 
   answersList.appendChild(card);
 });
-
-if (sessionStorage.getItem("token") !== "true") {
-  window.location.replace("../login/login.html");
-}
