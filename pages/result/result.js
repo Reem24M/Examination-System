@@ -2,6 +2,12 @@ if (sessionStorage.getItem("token") !== "true" || !sessionStorage.getItem("user"
   window.location.replace("../login/login.html");
 }
 
+const currentUser = JSON.parse(sessionStorage.getItem("user"));
+
+if (currentUser.hasTakenExam !== true) {
+  window.location.replace("../exam-intro/exam-intro.html");
+}
+
 const examResults = [
   {
     question: "What is JavaScript?",
