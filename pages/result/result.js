@@ -1,4 +1,5 @@
 
+console.log(JSON.parse(localStorage.getItem("attempts")))
 const examResults = [
   {
     question: "What is JavaScript?",

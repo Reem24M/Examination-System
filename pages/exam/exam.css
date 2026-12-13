@@ -1,8 +1,3 @@
-
-/* =========================
-   GLOBAL
-========================= */
-
 :root {
     --blue: #4E6FF0;
     --blue-dark: #3455DC;
@@ -17,26 +12,18 @@
     padding: 0;
     box-sizing: border-box;
 }
-
 body {
     font-family: Arial, Helvetica, sans-serif;
     overflow-x: hidden;
 }
-
-
-/* =========================
-   MAIN BACKGROUND
-========================= */
-
 .page {
     min-height: 100vh;
     background: var(--blue);
-
     display: flex;
     justify-content: center;
     align-items: center;
 
-    padding: 65px 20px;
+    padding: 45px 20px;
 
     position: relative;
     overflow: hidden;
@@ -49,17 +36,17 @@ body {
 
 .paper {
     width: 100%;
-    max-width: 850px;
+    max-width: 650px;
 
-    min-height: 780px;
+    min-height: auto;
 
     background: var(--cream);
 
     position: relative;
 
-    transform: rotate(-1.5deg);
+    transform: rotate(0deg);
 
-    padding: 0 55px 45px;
+    padding: 0 40px 30px;
 
     box-shadow: 0 20px 50px rgba(0,0,0,.08);
 
@@ -80,16 +67,16 @@ body {
     left: 0;
 
     width: 100%;
-    height: 28px;
+    height: 22px;
 
     background:
         radial-gradient(
             circle at 22px 0,
-            var(--blue) 0 17px,
-            transparent 18px
+            var(--blue) 0 13px,
+            transparent 14px
         );
 
-    background-size: 48px 28px;
+    background-size: 42px 22px;
     background-repeat: repeat-x;
 }
 
@@ -99,7 +86,7 @@ body {
 ========================= */
 
 .paper-content {
-    padding-top: 65px;
+    padding-top: 48px;
 }
 
 
@@ -112,11 +99,11 @@ body {
     justify-content: space-between;
     align-items: center;
 
-    margin-bottom: 45px;
+    margin-bottom: 25px;
 }
 
 .logo {
-    font-size: 2rem;
+    font-size: 1.7rem;
     font-weight: 900;
     color: var(--black);
 
@@ -130,24 +117,18 @@ body {
 .exam-tag {
     background: var(--lime);
 
-    padding: 9px 17px;
+    padding: 7px 13px;
 
     border-radius: 20px;
 
-    font-size: .7rem;
+    font-size: .65rem;
     font-weight: 900;
 
-    transform: rotate(3deg);
+    transform: rotate(0deg);
 }
-
-
-/* =========================
-   HERO
-========================= */
-
 .hero {
     text-align: center;
-    margin-bottom: 40px;
+    margin-bottom: 25px;
 }
 
 .small-label {
@@ -155,55 +136,48 @@ body {
 
     color: var(--purple);
 
-    font-size: .75rem;
+    font-size: .65rem;
     font-weight: 900;
 
     letter-spacing: 2px;
 
-    margin-bottom: 15px;
+    margin-bottom: 10px;
 }
 
 .hero h1 {
-    font-size: clamp(3rem, 7vw, 5rem);
+    font-size: clamp(2.2rem, 5vw, 3.3rem);
 
     font-weight: 950;
 
     line-height: .98;
 
-    letter-spacing: -3px;
+    letter-spacing: -2px;
 
     color: var(--black);
 
-    margin-bottom: 20px;
+    margin-bottom: 12px;
 }
 
 .subtitle {
-    font-size: 1rem;
+    font-size: .85rem;
     color: #5E5A54;
 
     font-style: italic;
 
-    transform: rotate(-1deg);
+    transform: rotate(0deg);
 }
-
-
-/* =========================
-   QUESTION SECTION
-========================= */
-
 .question-section {
-    max-width: 600px;
+    max-width: 500px;
     margin: auto;
 }
-
 .question-meta {
     display: flex;
     justify-content: space-between;
     align-items: center;
 
-    margin-bottom: 18px;
+    margin-bottom: 12px;
 
-    font-size: .75rem;
+    font-size: .68rem;
     font-weight: 900;
 
     letter-spacing: 1px;
@@ -217,25 +191,25 @@ body {
     background: #F1EAFB;
     color: var(--purple);
 
-    padding: 8px 14px;
+    padding: 6px 11px;
 
     border-radius: 20px;
 }
 
 .question-section h2 {
-    font-size: 1.45rem;
-    line-height: 1.4;
+    font-size: 1.2rem;
+    line-height: 1.3;
 
     color: var(--black);
 
-    margin-bottom: 8px;
+    margin-bottom: 6px;
 }
 
 .instruction {
-    font-size: .85rem;
+    font-size: .78rem;
     color: #77716A;
 
-    margin-bottom: 18px;
+    margin-bottom: 13px;
 }
 
 
@@ -246,25 +220,25 @@ body {
 .answers {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
 }
 
 .answer {
     display: flex;
     align-items: center;
-    gap: 13px;
+    gap: 10px;
 
-    padding: 12px 15px;
+    padding: 9px 12px;
 
     background: white;
 
     border: 1.5px solid #EAE6D8;
 
-    border-radius: 9px;
+    border-radius: 8px;
 
     cursor: pointer;
 
-    font-size: .88rem;
+    font-size: .82rem;
     font-weight: 600;
 
     transition: .25s ease;
@@ -283,8 +257,8 @@ body {
 }
 
 .answer-letter {
-    width: 29px;
-    height: 29px;
+    width: 25px;
+    height: 25px;
 
     flex-shrink: 0;
 
@@ -299,7 +273,7 @@ body {
     border-radius: 7px;
 
     font-weight: 900;
-    font-size: .8rem;
+    font-size: .72rem;
 }
 
 .answer:has(input:checked) {
@@ -313,37 +287,47 @@ body {
     background: var(--purple);
     color: white;
 }
-
-
-/* =========================
-   PAPER FOOTER
-========================= */
-
 .paper-footer {
     display: flex;
     justify-content: space-between;
     align-items: center;
 
-    margin-top: 25px;
+    margin-top: 18px;
 }
 
 .question-progress {
     color: #77716A;
 
-    font-size: .8rem;
+    font-size: .72rem;
     font-weight: 800;
 }
 
-.next-btn {
-    width: 55px;
-    height: 48px;
+.next-btn , .pre-btn{
+    width: 45px;
+    height: 40px;
 
     background: var(--lime);
 
     border: none;
     border-radius: 10px;
 
-    font-size: 1.7rem;
+    font-size: 1.4rem;
+    font-weight: bold;
+
+    color: var(--black);
+
+    cursor: pointer;
+
+    transition: .3s;
+}
+.submit{
+    padding: 10px 20px;
+    background: var(--lime);
+
+    border: none;
+    border-radius: 10px;
+
+    font-size: 1.4rem;
     font-weight: bold;
 
     color: var(--black);
@@ -353,7 +337,7 @@ body {
     transition: .3s;
 }
 
-.next-btn:hover {
+.next-btn:hover ,.pre-btn:hover {
     background: var(--purple);
     color: white;
 
@@ -536,19 +520,16 @@ body {
 ========================= */
 
 @keyframes paperEntrance {
-
     from {
         opacity: 0;
-        transform: translateY(35px) rotate(-4deg);
+        transform: translateY(35px) rotate(0deg);
     }
 
     to {
         opacity: 1;
-        transform: translateY(0) rotate(-1.5deg);
+        transform: translateY(0) rotate(0deg);
     }
-
 }
-
 @keyframes floating {
 
     0%, 100% {
@@ -609,16 +590,18 @@ body {
     }
 
     .paper {
-        padding: 0 22px 35px;
+        width: 100%;
+        max-width: 100%;
+        padding: 0 22px 25px;
         min-height: auto;
     }
 
     .paper-content {
-        padding-top: 55px;
+        padding-top: 45px;
     }
 
     .paper-header {
-        margin-bottom: 35px;
+        margin-bottom: 25px;
     }
 
     .logo {
@@ -626,21 +609,21 @@ body {
     }
 
     .hero h1 {
-        font-size: 3rem;
+        font-size: 2.5rem;
         letter-spacing: -2px;
     }
 
     .hero {
-        margin-bottom: 30px;
+        margin-bottom: 22px;
     }
 
     .question-section h2 {
-        font-size: 1.2rem;
+        font-size: 1.1rem;
     }
 
     .answer {
-        font-size: .8rem;
-        padding: 11px;
+        font-size: .78rem;
+        padding: 9px;
     }
 
     .sticker {
@@ -660,7 +643,7 @@ body {
 @media (max-width: 380px) {
 
     .hero h1 {
-        font-size: 2.5rem;
+        font-size: 2.2rem;
     }
 
     .exam-tag {
