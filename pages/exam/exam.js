@@ -147,3 +147,4 @@ function finishExam() {
 
 
 displayQuestion();
+

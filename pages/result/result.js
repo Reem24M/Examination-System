@@ -1,3 +1,12 @@
+if (sessionStorage.getItem("token") !== "true" || !sessionStorage.getItem("user")) {
+  window.location.replace("../login/login.html");
+}
+
+const currentUser = JSON.parse(sessionStorage.getItem("user"));
+
+if (currentUser.hasTakenExam !== true) {
+  window.location.replace("../exam-intro/exam-intro.html");
+}
 
 console.log(JSON.parse(localStorage.getItem("attempts")))
 const examResults = [
@@ -152,8 +161,3 @@ examResults.forEach((item, index) => {
 
   answersList.appendChild(card);
 });
-
-// Retry exam
-function retryExam() {
-  window.location.href = "exam-intro.html";
-}
