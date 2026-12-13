@@ -4,7 +4,7 @@ const answersContainer = document.getElementById("answers-container");
 //buttons
 const nextBtn = document.getElementById("next-btn");
 const preBtn = document.getElementById("prev-btn")
-const subBtn=document.getElementById("submit-btn")
+const subBtn = document.getElementById("submit-btn")
 let currentQuestionIndex = 0;
 const userAnswers = {};
 
@@ -54,6 +54,9 @@ function displayQuestion() {
         answersContainer.appendChild(label);
 
     });
+    preBtn.style.display = currentQuestionIndex === 0 ? "none" : "";
+
+    nextBtn.style.display = currentQuestionIndex === questions.length - 1 ? "none" : "";
 
 }
 nextBtn.addEventListener("click", () => {
@@ -68,7 +71,7 @@ preBtn.addEventListener("click", () => {
     currentQuestionIndex--;
     displayQuestion();
 });
-subBtn.addEventListener("click",()=>{
+subBtn.addEventListener("click", () => {
     const unansweredQuestions = questions.filter(
         question => !userAnswers[question.id]
     );
@@ -117,14 +120,14 @@ function finishExam() {
 
     user.attempts ||= [];
 
-    const alreadyTaken = user.attempts.some(
-        attempt => attempt.examId === 1 && attempt.isCompleted
-    );
+    // const alreadyTaken = user.attempts.some(
+    //     attempt => attempt.examId === 1 && attempt.isCompleted
+    // );
 
-    if (alreadyTaken) {
-        window.location.replace("../result/result.html");
-        return;
-    }
+    // if (alreadyTaken) {
+    //     window.location.replace("../result/result.html");
+    //     return;
+    // }
 
     const result = {
         examId: 1,
@@ -132,7 +135,7 @@ function finishExam() {
         totalQuestions: questions.length,
         percentage: (score / questions.length) * 100,
         isCompleted: true,
-        answers:userAnswers
+        answers: userAnswers
     };
 
     user.attempts.push(result);
