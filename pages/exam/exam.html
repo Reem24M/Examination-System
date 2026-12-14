@@ -4,9 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Examly · Exam Time</title>
-
     <link rel="stylesheet" href="exam.css">
 </head>
 
@@ -14,7 +12,6 @@
 
     <main class="page">
 
-        <!-- Decorative Elements -->
         <div class="decoration star star-one">✳</div>
         <div class="decoration star star-two">✦</div>
         <div class="decoration star star-three">✧</div>
@@ -34,101 +31,78 @@
             ✦ STAY FOCUSED ✦
         </div>
 
-
-        <!-- Main Paper -->
         <section class="paper">
 
             <div class="paper-content">
 
-                <!-- Header -->
                 <header class="paper-header">
-
-                    <div class="logo">
-                        Exam<span>ly.</span>
-                    </div>
-
-                    <div class="exam-tag">
-                        YOUR EXAM SPACE
-                    </div>
-
+                    <div class="logo">Exam<span>ly.</span></div>
+                    <div class="exam-tag">YOUR EXAM SPACE</div>
                 </header>
 
+                <div class="exam-layout">
 
-                <!-- Main Heading -->
-                <div class="hero">
+                    <div class="question-section">
 
-                    <div class="small-label">
-                        ✦ LET'S DO THIS ✦
+                        <div class="question-meta">
+                            <span id="question-number">QUESTION 01</span>
+                            <span class="time">◷ 30:00</span>
+                        </div>
+
+                        <h2 id="question-text"></h2>
+
+                        <p class="instruction">Choose one answer below.</p>
+
+                        <div class="answers" id="answers-container"></div>
+
+                        <button type="button" class="mark-btn" id="mark-btn">
+                            ⚑ Mark for Review
+                        </button>
+
+                        <div class="paper-footer">
+                            <div class="nav-buttons">
+                                <button class="pre-btn" id="prev-btn" type="button">←</button>
+                                <button class="next-btn" id="next-btn" type="button">→</button>
+                            </div>
+                            <div>
+                                <button class="submit" id="submit-btn" type="button" disabled>
+                                    Submit
+                                </button>
+                            </div>
+                        </div>
+
                     </div>
 
-                    <h1>
-                        Ready To
-                        Test Your
-                        Knowledge?
-                    </h1>
+                    <aside class="palette">
 
-                    <p class="subtitle">
-                        Think smart. Stay focused. Give it your best!
-                    </p>
+                        <div class="palette-header">QUESTION PALETTE</div>
+
+                        <div class="palette-grid" id="palette-grid"></div>
+
+                        <div class="palette-legend">
+                            <span class="legend-item"><i class="dot dot-answered"></i> Answered</span>
+                            <span class="legend-item"><i class="dot dot-marked"></i> Marked</span>
+                            <span class="legend-item"><i class="dot dot-empty"></i> Empty</span>
+                        </div>
+
+                    </aside>
 
                 </div>
-
-
-                <!-- Question Section -->
-               <div class="question-section">
-
-    <div class="question-meta">
-        <span id="question-number">QUESTION 01</span>
-
-        <span class="time">
-            ◷ 30:00
-        </span>
-    </div>
-
-    <h2 id="question-text"></h2>
-
-    <p class="instruction">
-        Choose one answer below.
-    </p>
-
-    <div class="answers" id="answers-container">
-        
-    </div>
-
-    <div class="paper-footer">
-
-        
-        <div>
-
-            <button  class="pre-btn" id="prev-btn" type="button">←</button>
-            <button class="next-btn" id="next-btn" type="button">
-                →
-            </button>
-        </div>
-        <div><button class="submit" id="submit-btn" type="submit">
-            submit
-        </button></div>
-
-    </div>
-
-</div>
 
             </div>
 
         </section>
 
-
-        <!-- Outside Decorations -->
         <div class="floating-circle circle-one"></div>
         <div class="floating-circle circle-two"></div>
 
-        <div class="bottom-caption">
-            THINK • ANSWER • SUCCEED
-        </div>
+        <div class="bottom-caption">THINK • ANSWER • SUCCEED</div>
 
     </main>
+
     <script src="../../js/questions.js"></script>
     <script src="./exam.js"></script>
+
 </body>
 
 </html>
