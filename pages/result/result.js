@@ -2,108 +2,54 @@ if (sessionStorage.getItem("token") !== "true" || !sessionStorage.getItem("user"
   window.location.replace("../login/login.html");
 }
 
-const currentUser = JSON.parse(sessionStorage.getItem("user"));
+const sessionUser = JSON.parse(sessionStorage.getItem("user"));
 
-if (currentUser.hasTakenExam !== true) {
+if (sessionUser.hasTakenExam !== true) {
   window.location.replace("../exam-intro/exam-intro.html");
 }
 
-console.log(JSON.parse(localStorage.getItem("attempts")))
-const examResults = [
-  {
-    question: "What is JavaScript?",
-    userAnswer: "A programming language",
-    correctAnswer: "A programming language",
-    isCorrect: true
-  },
-  {
-    question: "Which keyword declares a constant?",
-    userAnswer: "let",
-    correctAnswer: "const",
-    isCorrect: false
-  },
-  {
-    question: "Which method converts JSON to an object?",
-    userAnswer: "JSON.parse()",
-    correctAnswer: "JSON.parse()",
-    isCorrect: true
-  },
-  {
-    question: "Which symbol is used for strict equality?",
-    userAnswer: "===",
-    correctAnswer: "===",
-    isCorrect: true
-  },
-  {
-    question: "What does DOM stand for?",
-    userAnswer: "Document Object Model",
-    correctAnswer: "Document Object Model",
-    isCorrect: true
-  },
-  {
-    question: "Which method adds an item to an array?",
-    userAnswer: "push()",
-    correctAnswer: "push()",
-    isCorrect: true
-  },
-  {
-    question: "Which value represents no value?",
-    userAnswer: "undefined",
-    correctAnswer: "null",
-    isCorrect: false
-  },
-  {
-    question: "Which keyword creates a function?",
-    userAnswer: "function",
-    correctAnswer: "function",
-    isCorrect: true
-  },
-  {
-    question: "Which method selects an element by ID?",
-    userAnswer: "getElementById()",
-    correctAnswer: "getElementById()",
-    isCorrect: true
-  },
-  {
-    question: "Is JavaScript case-sensitive?",
-    userAnswer: "Yes",
-    correctAnswer: "Yes",
-    isCorrect: true
-  }
-];
+const users = JSON.parse(localStorage.getItem("users")) || [];
 
-// Calculate score
+const user = users.find(function (u) {
+  return u.email.toLowerCase() === sessionUser.email.toLowerCase();
+});
+
+if (!user || !user.attempts || user.attempts.length === 0) {
+  window.location.replace("../exam-intro/exam-intro.html");
+}
+
+const latestAttempt = user.attempts[user.attempts.length - 1];
+
+const examResults = questions.map(function (q) {
+  const userAnswer = latestAttempt.answers[q.id] || "Not answered";
+
+  return {
+    question: q.question,
+    userAnswer: userAnswer,
+    correctAnswer: q.correctAnswer,
+    isCorrect: userAnswer === q.correctAnswer
+  };
+});
+
 const total = examResults.length;
 
-const correct = examResults.filter(
-  item => item.isCorrect
-).length;
+const correct = examResults.filter(function (item) {
+  return item.isCorrect;
+}).length;
 
 const wrong = total - correct;
 
 const percentage = Math.round((correct / total) * 100);
 
-// Update score information
-document.getElementById("percentage").textContent =
-  `${percentage}%`;
+document.getElementById("percentage").textContent = `${percentage}%`;
+document.getElementById("correctCount").textContent = correct;
+document.getElementById("wrongCount").textContent = wrong;
+document.getElementById("totalCount").textContent = total;
+document.getElementById("answersCount").textContent = `${total} Qs`;
 
-document.getElementById("correctCount").textContent =
-  correct;
-
-document.getElementById("wrongCount").textContent =
-  wrong;
-
-document.getElementById("totalCount").textContent =
-  total;
-
-document.getElementById("answersCount").textContent =
-  `${total} Qs`;
-
-// Update score circle
 document.querySelector(".score-circle").style.background =
   `conic-gradient(#B83DDB 0% ${percentage}%, #E7E1D7 ${percentage}% 100%)`;
 
-// Result message
 const message = document.getElementById("resultMessage");
 
 if (percentage >= 90) {
@@ -116,16 +62,12 @@ if (percentage >= 90) {
   message.textContent = "Don't give up! You can do better! 💜";
 }
 
-// Display answers
 const answersList = document.getElementById("answersList");
 
-examResults.forEach((item, index) => {
-
+examResults.forEach(function (item, index) {
   const card = document.createElement("div");
 
-  card.className = `answer-card ${
-    item.isCorrect ? "correct" : "incorrect"
-  }`;
+  card.className = "answer-card " + (item.isCorrect ? "correct" : "incorrect");
 
   card.innerHTML = `
     <div class="question-top">
@@ -162,14 +104,18 @@ examResults.forEach((item, index) => {
   answersList.appendChild(card);
 });
 
-// Detect Back / Forward navigation
-window.addEventListener("pageshow", function (event) {
-    if (event.persisted) {
-        window.location.reload();
-    }
+document.getElementById("logoutBtn").addEventListener("click", function () {
+  sessionStorage.removeItem("token");
+  sessionStorage.removeItem("user");
+  window.location.replace("../login/login.html");
 });
 
-// Detect browser history navigation
-window.addEventListener("popstate", function () {
+window.addEventListener("pageshow", function (event) {
+  if (event.persisted) {
     window.location.reload();
+  }
+});
+
+window.addEventListener("popstate", function () {
+  window.location.reload();
 });
