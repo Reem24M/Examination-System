@@ -186,5 +186,17 @@ document.getElementById("signupForm").addEventListener("submit", function (event
   const saved = saveUser(firstname, lastname, email, password);
   if (!saved) return;
 
-  window.location.href = "../login/login.html";
+  window.location.replace("../login/login.html");
+});
+
+// Detect Back / Forward navigation
+window.addEventListener("pageshow", function (event) {
+    if (event.persisted) {
+        window.location.reload();
+    }
+});
+
+// Detect browser history navigation
+window.addEventListener("popstate", function () {
+    window.location.reload();
 });
