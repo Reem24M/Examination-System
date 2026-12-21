@@ -47,12 +47,12 @@ const questions = [
         id: 5,
         question: "Which HTML tag is used to create a hyperlink?",
         options: [
-            "<link>",
-            "<a>",
-            "<href>",
-            "<url>"
+            "<\u00adlink>",
+            "<\u00ada>",
+            "<\u00adhref>",
+            "<\u00adurl>"
         ],
-        correctAnswer: "<a>"
+        correctAnswer: "<\u00ada>"
     },
     {
         id: 6,
