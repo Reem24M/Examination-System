@@ -230,6 +230,7 @@ subBtn.addEventListener("click", () => {
 /* ---------- FINISH EXAM ---------- */
 
 
+
 function finishExam() {
     if (isSubmitting) return;
 
@@ -238,6 +239,7 @@ function finishExam() {
     clearInterval(timerInterval);
     clearInterval(timeupInterval);
 
+    // Calculate score
     let score = 0;
 
     questions.forEach((question) => {
@@ -246,6 +248,7 @@ function finishExam() {
         }
     });
 
+    // Get current logged-in user
     const currentUser = JSON.parse(
         sessionStorage.getItem("user")
     );
@@ -256,10 +259,12 @@ function finishExam() {
         return;
     }
 
+    // Get all users
     const users = JSON.parse(
         localStorage.getItem("users")
     ) || [];
 
+    // Find current user
     const userIndex = users.findIndex(
         (user) =>
             user.email.trim().toLowerCase() ===
@@ -274,30 +279,38 @@ function finishExam() {
 
     const user = users[userIndex];
 
+    // Initialize attempts if not found
     user.attempts ||= [];
 
-    const alreadySaved = user.attempts.some(
-        (attempt) =>
-            attempt.examId === 1 && attempt.isCompleted
+    // Create new result
+    const result = {
+        examId: 1,
+        score: score,
+        totalQuestions: questions.length,
+        percentage: Math.round(
+            (score / questions.length) * 100
+        ),
+        isCompleted: true,
+        answers: { ...userAnswers },
+        completedAt: new Date().toISOString()
+    };
+
+    // Find existing attempt
+    const existingAttemptIndex = user.attempts.findIndex(
+        (attempt) => attempt.examId === 1
     );
 
-    if (!alreadySaved) {
-        const result = {
-            examId: 1,
-            score: score,
-            totalQuestions: questions.length,
-            percentage: (score / questions.length) * 100,
-            isCompleted: true,
-            answers: { ...userAnswers }
-        };
-
+    // Update existing attempt or add new one
+    if (existingAttemptIndex !== -1) {
+        user.attempts[existingAttemptIndex] = result;
+    } else {
         user.attempts.push(result);
     }
 
-    // Always update exam status
+    // Update exam status
     user.hasTakenExam = true;
 
-    // Save updated user data
+    // Save user data
     users[userIndex] = user;
 
     localStorage.setItem(
@@ -318,9 +331,10 @@ function finishExam() {
         document.exitFullscreen().catch(() => {});
     }
 
-    // Navigate to results
+    // Navigate to result page
     window.location.replace("../result/result.html");
 }
+
 
 
 /* ---------- CUSTOM SUBMIT MODAL ---------- */
@@ -564,44 +578,74 @@ window.addEventListener("pagehide", function () {
   submitOnExit();
 });
 
+
 function submitOnExit() {
-  let score = 0;
-  questions.forEach((question) => {
-    if (userAnswers[question.id] === question.correctAnswer) {
-      score++;
+    if (isSubmitting) return;
+
+    isSubmitting = true;
+
+    let score = 0;
+
+    questions.forEach((question) => {
+        if (userAnswers[question.id] === question.correctAnswer) {
+            score++;
+        }
+    });
+
+    const currentUser = JSON.parse(
+        sessionStorage.getItem("user")
+    );
+
+    if (!currentUser) return;
+
+    const users = JSON.parse(
+        localStorage.getItem("users")
+    ) || [];
+
+    const userIndex = users.findIndex(
+        (user) =>
+            user.email.trim().toLowerCase() ===
+            currentUser.email.trim().toLowerCase()
+    );
+
+    if (userIndex === -1) return;
+
+    const user = users[userIndex];
+
+    user.attempts ||= [];
+
+    const result = {
+        examId: 1,
+        score: score,
+        totalQuestions: questions.length,
+        percentage: Math.round(
+            (score / questions.length) * 100
+        ),
+        isCompleted: true,
+        answers: { ...userAnswers },
+        completedAt: new Date().toISOString()
+    };
+
+    const existingAttemptIndex = user.attempts.findIndex(
+        (attempt) => attempt.examId === 1
+    );
+
+    if (existingAttemptIndex !== -1) {
+        user.attempts[existingAttemptIndex] = result;
+    } else {
+        user.attempts.push(result);
     }
-  });
 
-  const currentUser = JSON.parse(sessionStorage.getItem("user"));
-  if (!currentUser) return;
+    user.hasTakenExam = true;
 
-  const users = JSON.parse(localStorage.getItem("users")) || [];
-  const userIndex = users.findIndex(
-    (user) => user.email.toLowerCase() === currentUser.email.toLowerCase()
-  );
-  if (userIndex === -1) return;
+    users[userIndex] = user;
 
-  const user = users[userIndex];
-  user.attempts ||= [];
+    localStorage.setItem("users", JSON.stringify(users));
+    sessionStorage.setItem("user", JSON.stringify(user));
 
-  const alreadySaved = user.attempts.some(
-    (attempt) => attempt.examId === 1 && attempt.isCompleted
-  );
-  if (alreadySaved) return;
-
-  user.attempts.push({
-    examId: 1,
-    score: score,
-    totalQuestions: questions.length,
-    percentage: (score / questions.length) * 100,
-    isCompleted: true,
-    answers: userAnswers
-  });
-  user.hasTakenExam = true;
-
-  localStorage.setItem("users", JSON.stringify(users));
-  sessionStorage.setItem("user", JSON.stringify(user));
+    localStorage.removeItem(examStartKey);
 }
+
 
 /* ---------- BLOCK RIGHT CLICK & KEYBOARD ---------- */
 

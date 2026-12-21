@@ -19,7 +19,14 @@ if (!user || !user.attempts || user.attempts.length === 0) {
     throw new Error("Exam result not found");
 }
 
-const latestAttempt = user.attempts[user.attempts.length - 1];
+const latestAttempt = user.attempts.find(
+    (attempt) => attempt.examId === 1
+);
+
+if (!latestAttempt) {
+    window.location.replace("../exam-intro/exam-intro.html");
+    throw new Error("Exam attempt not found");
+}
 
 const examResults = questions.map(function (q) {
   const userAnswer = latestAttempt.answers[q.id] || "Not answered";
