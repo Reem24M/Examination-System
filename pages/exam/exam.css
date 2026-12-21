@@ -906,3 +906,453 @@ body {
         transform: scale(1.15);
     }
 }
+
+/* =========================================
+   EXAMLY - DARK MODE
+   Colors only - preserve original layout
+========================================= */
+
+[data-theme="dark"] {
+    color-scheme: dark;
+}
+
+/* PAGE BACKGROUND */
+
+[data-theme="dark"] .page {
+    background:
+        radial-gradient(
+            circle at 15% 15%,
+            rgba(41, 71, 200, 0.35),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 85% 85%,
+            rgba(41, 71, 200, 0.25),
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #050B25,
+            #080F2C 55%,
+            #101D49
+        );
+}
+
+/* =========================================
+   EXAM PAPER
+========================================= */
+
+[data-theme="dark"] .paper {
+    background: #101D49;
+
+    /* Preserve original shadow + blue outline */
+    box-shadow:
+        0 0 0 3px #4565E8,
+        0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+/* Original scalloped top decoration */
+
+[data-theme="dark"] .paper::before {
+    background:
+        radial-gradient(
+            circle at 22px 0,
+            #080F2C 0 13px,
+            transparent 14px
+        );
+
+    background-size: 42px 22px;
+    background-repeat: repeat-x;
+    z-index: 3;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+[data-theme="dark"] .logo {
+    color: #FFFFFF;
+}
+
+[data-theme="dark"] .logo span {
+    color: #B83DDB;
+}
+
+[data-theme="dark"] .exam-tag {
+    background: #D6FF3F;
+    color: #20213B;
+}
+
+/* =========================================
+   QUESTION
+========================================= */
+
+[data-theme="dark"] .question-meta > span:first-child {
+    color: #D6FF3F;
+}
+
+[data-theme="dark"] .time {
+    background: rgba(184, 61, 219, 0.16);
+    color: #E5B2F5;
+}
+
+[data-theme="dark"] .time.time-danger {
+    background: rgba(229, 72, 77, 0.18);
+    color: #FF777C;
+}
+
+[data-theme="dark"] .question-section h2 {
+    color: #FFFFFF;
+}
+
+[data-theme="dark"] .instruction {
+    color: #AAB8D5;
+}
+
+/* =========================================
+   ANSWERS
+========================================= */
+
+[data-theme="dark"] .answer {
+    background: #0C1740;
+    border-color: #294A9B;
+    color: #FFFFFF;
+}
+
+[data-theme="dark"] .answer:hover {
+    background: rgba(184, 61, 219, 0.12);
+    border-color: #B83DDB;
+}
+
+[data-theme="dark"] .answer-letter {
+    background: rgba(184, 61, 219, 0.15);
+    color: #E5B2F5;
+}
+
+[data-theme="dark"] .answer:has(input:checked) {
+    background: rgba(184, 61, 219, 0.2);
+    border-color: #B83DDB;
+}
+
+[data-theme="dark"] .answer:has(input:checked) .answer-letter {
+    background: #B83DDB;
+    color: #FFFFFF;
+}
+
+/* =========================================
+   MARK FOR REVIEW
+========================================= */
+
+[data-theme="dark"] .mark-btn {
+    background: #0C1740;
+    border-color: #294A9B;
+    color: #FFAD75;
+}
+
+[data-theme="dark"] .mark-btn:hover {
+    background: rgba(255, 138, 61, 0.12);
+    border-color: #FF8A3D;
+}
+
+[data-theme="dark"] .mark-btn.active {
+    background: #FF8A3D;
+    border-color: #FF8A3D;
+    color: #20213B;
+}
+
+/* =========================================
+   NAVIGATION BUTTONS
+========================================= */
+
+[data-theme="dark"] .next-btn,
+[data-theme="dark"] .pre-btn,
+[data-theme="dark"] .submit {
+    background: #D6FF3F;
+    color: #20213B;
+}
+
+[data-theme="dark"] .next-btn:hover:not(:disabled),
+[data-theme="dark"] .pre-btn:hover:not(:disabled),
+[data-theme="dark"] .submit:hover:not(:disabled) {
+    background: #B83DDB;
+    color: #FFFFFF;
+}
+
+[data-theme="dark"] .submit:disabled {
+    background: #29385F;
+    color: #9AAAD2;
+}
+
+/* =========================================
+   QUESTION PALETTE
+========================================= */
+
+[data-theme="dark"] .palette {
+    background: #0C1740;
+    border-color: #294A9B;
+}
+
+[data-theme="dark"] .palette-header {
+    color: #D6FF3F;
+}
+
+[data-theme="dark"] .palette-btn {
+    background: #101D49;
+    border-color: #294A9B;
+    color: #FFFFFF;
+}
+
+[data-theme="dark"] .palette-btn:hover {
+    border-color: #B83DDB;
+}
+
+[data-theme="dark"] .palette-btn.answered {
+    background: #D6FF3F;
+    border-color: #D6FF3F;
+    color: #20213B;
+}
+
+[data-theme="dark"] .palette-btn.marked {
+    background: #FF8A3D;
+    border-color: #FF8A3D;
+    color: #20213B;
+}
+
+[data-theme="dark"] .palette-btn.current {
+    box-shadow: 0 0 0 2px #B83DDB;
+}
+
+[data-theme="dark"] .palette-legend {
+    border-top-color: #294A9B;
+}
+
+[data-theme="dark"] .legend-item {
+    color: #C5CDE0;
+}
+
+[data-theme="dark"] .dot-empty {
+    background: #53658E;
+}
+
+/* =========================================
+   STICKERS & DECORATIONS
+   Keep original sticker colors
+========================================= */
+
+[data-theme="dark"] .decoration {
+    color: #D6FF3F;
+}
+
+[data-theme="dark"] .star-three {
+    color: #FFFFFF;
+}
+
+[data-theme="dark"] .bottom-caption {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+/* =========================================
+   ALL MODALS - COMMON COLORS
+========================================= */
+
+[data-theme="dark"] .exit-modal-box,
+[data-theme="dark"] .submit-modal-box,
+[data-theme="dark"] .timeup-modal-box {
+    background: #101D49;
+    border: 1px solid #4565E8;
+    color: #FFFFFF;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="dark"] .exit-modal-box h3,
+[data-theme="dark"] .submit-modal-box h3,
+[data-theme="dark"] .timeup-modal-box h3 {
+    color: #FFFFFF;
+}
+
+[data-theme="dark"] .exit-modal-box p,
+[data-theme="dark"] .submit-modal-box p,
+[data-theme="dark"] .timeup-modal-box p {
+    color: #C5CDE0;
+}
+
+/* =========================================
+   START MODAL
+========================================= */
+
+[data-theme="dark"] #start-modal {
+    background: rgba(2, 7, 25, 0.78) !important;
+}
+
+[data-theme="dark"] #start-modal .submit-modal-box {
+    background: #101D49;
+    border-color: #4565E8;
+}
+
+[data-theme="dark"] #start-modal .submit-modal-box > p,
+[data-theme="dark"] #start-modal .submit-modal-box > ul {
+    color: #C5CDE0 !important;
+}
+
+[data-theme="dark"] #start-modal .submit-modal-box li {
+    color: #C5CDE0;
+}
+
+[data-theme="dark"] #start-modal .submit-modal-box strong {
+    color: #FFFFFF;
+}
+
+/* =========================================
+   SUBMIT MODAL
+========================================= */
+
+[data-theme="dark"] .submit-modal-overlay {
+    background: rgba(2, 7, 25, 0.78);
+}
+
+[data-theme="dark"] .submit-cancel-btn {
+    background: #29385F;
+    color: #FFFFFF;
+}
+
+[data-theme="dark"] .submit-cancel-btn:hover {
+    background: #3B4D79;
+    color: #FFFFFF;
+}
+
+[data-theme="dark"] .submit-confirm-btn {
+    background: #D6FF3F;
+    color: #20213B;
+}
+
+[data-theme="dark"] .submit-confirm-btn:hover {
+    background: #B83DDB;
+    color: #FFFFFF;
+}
+
+/* =========================================
+   EXIT MODAL
+========================================= */
+
+[data-theme="dark"] .exit-modal-overlay {
+    background: rgba(2, 7, 25, 0.78);
+}
+
+[data-theme="dark"] .exit-stay-btn {
+    background: #D6FF3F;
+    color: #20213B;
+}
+
+[data-theme="dark"] .exit-stay-btn:hover {
+    background: #B83DDB;
+    color: #FFFFFF;
+}
+
+[data-theme="dark"] .exit-leave-btn {
+    background: rgba(229, 72, 77, 0.18);
+    color: #FF777C;
+}
+
+[data-theme="dark"] .exit-leave-btn:hover {
+    background: #E5484D;
+    color: #FFFFFF;
+}
+
+/* =========================================
+   TIME UP MODAL
+========================================= */
+
+[data-theme="dark"] .timeup-modal-overlay {
+    background: rgba(2, 7, 25, 0.78);
+}
+
+[data-theme="dark"] .timeup-countdown {
+    color: #D6FF3F;
+}
+
+/* =========================================
+   THEME TOGGLE
+========================================= */
+
+.theme-toggle {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+
+    position: fixed;
+    top: 20px;
+    right: 25px;
+    z-index: 3000;
+
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    background: transparent !important;
+    background-image: none !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.8) !important;
+    border-radius: 50% !important;
+
+    box-shadow: none !important;
+    cursor: pointer;
+}
+
+.theme-toggle i {
+    font-family: "Font Awesome 6 Free" !important;
+    font-weight: 900 !important;
+    font-style: normal !important;
+    line-height: 1 !important;
+}
+
+.theme-toggle .sun-icon::before {
+    content: "\f185";
+}
+
+.theme-toggle .moon-icon::before {
+    content: "\f186";
+}
+
+.theme-icon {
+    position: absolute;
+    font-size: 22px;
+
+    opacity: 0;
+    transform: scale(0.85);
+
+    pointer-events: none;
+
+    transition:
+        opacity 0.12s ease,
+        transform 0.12s ease;
+}
+
+.theme-toggle .sun-icon {
+    color: #FFFFFF;
+    opacity: 1;
+    transform: scale(1);
+}
+
+.theme-toggle .moon-icon {
+    color: #D6FF3F;
+}
+
+[data-theme="dark"] .theme-toggle {
+    border-color: #D6FF3F !important;
+}
+
+[data-theme="dark"] .theme-toggle .sun-icon {
+    opacity: 0;
+    transform: scale(0.85);
+}
+
+[data-theme="dark"] .theme-toggle .moon-icon {
+    opacity: 1;
+    transform: scale(1);
+}

@@ -1,27 +1,76 @@
 
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
+/* =========================
+   LIGHT MODE
+========================= */
 
 :root {
+    color-scheme: light;
+
+    /* Brand Colors */
     --blue: #4565E8;
     --dark-blue: #2947C8;
-
     --cream: #FFF9E9;
-
     --purple: #B83DDB;
     --purple-dark: #7625C7;
-
     --lime: #D6FF3F;
 
     --ink: #20213B;
     --gray: #858292;
-
     --border: #E8E1D5;
     --white: #FFFFFF;
 
-    --error: #E5484D;
+    /* Theme Colors */
+    --bg-primary: #4565E8;
+    --bg-secondary: #FFF9E9;
+    --bg-card: #FFFFFF;
+
+    --text-primary: #20213B;
+    --text-secondary: #858292;
+
+    --border-color: #E8E1D5;
+
+    --input-bg: #FFFFFF;
+    --input-text: #20213B;
+    --placeholder: #A5A2AF;
+
+    --shadow: 0 8px 30px rgba(24, 39, 112, 0.12);
 }
 
+/* =========================
+   DARK MODE
+========================= */
+
+[data-theme="dark"] {
+    color-scheme: dark;
+
+    --bg-primary: #050B25;
+    --bg-secondary: #0C1740;
+    --bg-card: #101D49;
+
+    --text-primary: #FFFFFF;
+    --text-secondary: #B9C5E8;
+
+    --border-color: #294A9B;
+
+    --input-bg: #101D49;
+    --input-text: #FFFFFF;
+    --placeholder: #9AAAD2;
+
+    --blue: #4565E8;
+    --dark-blue: #2947C8;
+
+    --purple: #B83DDB;
+    --purple-dark: #7625C7;
+    --lime: #D6FF3F;
+
+    --shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+}
+
+/* =========================
+   RESET
+========================= */
 
 * {
     margin: 0;
@@ -29,9 +78,59 @@
     box-sizing: border-box;
 }
 
-body {
-    font-family: 'DM Sans', sans-serif;
+html {
+    scroll-behavior: smooth;
 }
+
+/* =========================
+   BODY
+========================= */
+
+body {
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+
+    background: var(--bg-primary);
+    color: var(--text-primary);
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease;
+}
+
+/* Light background */
+
+[data-theme="light"] body {
+    background: #4565E8;
+}
+
+/* Dark gradient background */
+
+[data-theme="dark"] body {
+    background:
+        radial-gradient(
+            circle at top left,
+            rgba(41, 71, 200, 0.55),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at bottom right,
+            rgba(69, 101, 232, 0.4),
+            transparent 32%
+        ),
+        linear-gradient(
+            135deg,
+            #050B25 0%,
+            #081337 55%,
+            #101F55 100%
+        );
+
+    background-attachment: fixed;
+}
+
+/* =========================
+   GLOBAL ELEMENTS
+========================= */
 
 a {
     text-decoration: none;
@@ -43,4 +142,152 @@ input,
 select,
 textarea {
     font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* =========================
+   SHARED CARD
+========================= */
+
+.card {
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow);
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease;
+}
+
+/* =========================
+   INPUTS
+========================= */
+
+input,
+select,
+textarea {
+    background: var(--input-bg);
+    color: var(--input-text);
+    border: 1px solid var(--border-color);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--placeholder);
+}
+
+/* =========================
+   THEME TOGGLE
+========================= */
+
+.theme-toggle {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    z-index: 1000;
+
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--blue);
+
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 18px rgba(20, 35, 80, 0.12);
+
+    transition: all 0.3s ease;
+}
+
+.theme-toggle svg {
+    width: 21px;
+    height: 21px;
+    stroke-width: 2;
+}
+
+.theme-toggle:hover {
+    transform: translateY(-3px);
+    border-color: var(--blue);
+}
+
+/* Dark toggle */
+
+[data-theme="dark"] .theme-toggle {
+    background: linear-gradient(
+        145deg,
+        #14234B,
+        #0C1740
+    );
+
+    color: var(--lime);
+    border-color: #4565E8;
+
+    box-shadow:
+        0 0 12px rgba(69, 101, 232, 0.2),
+        inset 0 0 10px rgba(69, 101, 232, 0.08);
+}
+
+[data-theme="dark"] .theme-toggle:hover {
+    box-shadow:
+        0 0 20px rgba(69, 101, 232, 0.4);
+}
+
+/* =========================
+   SELECTION
+========================= */
+
+::selection {
+    background: var(--blue);
+    color: #FFFFFF;
+}
+
+/* =========================
+   SCROLLBAR
+========================= */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--blue);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 500px) {
+    .theme-toggle {
+        top: 14px;
+        right: 14px;
+        width: 44px;
+        height: 44px;
+    }
 }

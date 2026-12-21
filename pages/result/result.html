@@ -6,6 +6,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>Examly | Your Result</title>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+/>
   <link rel="stylesheet" href="../../global.css">
   <link rel="stylesheet" href="result.css">
 
@@ -16,7 +20,16 @@
 </head>
 
 <body>
-
+<button
+    id="themeToggle"
+    class="theme-toggle"
+    type="button"
+    aria-label="Switch to dark mode"
+    title="Switch to dark mode"
+>
+    <i class="fa-solid fa-sun theme-icon sun-icon"></i>
+    <i class="fa-solid fa-moon theme-icon moon-icon"></i>
+</button>
   <main class="result-container">
 
     <div class="result-paper">
@@ -126,6 +139,6 @@
 
   <script src="../../js/questions.js"></script>
   <script src="result.js"></script>
-
+<script src="../../js/theme.js" defer></script>
 </body>
 </html>

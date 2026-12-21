@@ -588,3 +588,371 @@ body {
         right: 15px;
     }
 }
+
+/* =========================================
+   EXAMLY - RESULT DARK MODE
+   Preserve original layout and animations
+========================================= */
+
+[data-theme="dark"] body {
+    background:
+        radial-gradient(
+            circle at 15% 15%,
+            rgba(41, 71, 200, 0.35),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 85% 85%,
+            rgba(41, 71, 200, 0.25),
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #050B25,
+            #080F2C 55%,
+            #101D49
+        );
+}
+
+/* RESULT PAPER */
+
+[data-theme="dark"] .result-paper {
+    background: #101D49;
+    box-shadow:
+        0 0 0 3px #4565E8,
+        12px 14px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* HEADER */
+
+[data-theme="dark"] .top-bar {
+    border-bottom-color: rgba(197, 205, 224, 0.2);
+}
+
+[data-theme="dark"] .logo {
+    color: #FFFFFF;
+}
+
+[data-theme="dark"] .logo span {
+    color: #B83DDB;
+}
+
+[data-theme="dark"] .result-label {
+    color: #AAB8D5;
+}
+
+/* SCORE SECTION */
+
+[data-theme="dark"] .score-section {
+    border-right-color: rgba(197, 205, 224, 0.25);
+}
+
+[data-theme="dark"] .section-tag {
+    background: rgba(184, 61, 219, 0.17);
+    color: #E5B2F5;
+}
+
+[data-theme="dark"] .score-section h1 {
+    color: #FFFFFF;
+}
+
+[data-theme="dark"] .score-description {
+    color: #C5CDE0;
+}
+
+/* SCORE CIRCLE */
+
+[data-theme="dark"] .score-circle {
+    background: conic-gradient(
+        #B83DDB 0% 80%,
+        #29385F 80% 100%
+    );
+}
+
+[data-theme="dark"] .score-circle::before {
+    background: #101D49;
+}
+
+[data-theme="dark"] .score-number {
+    color: #FFFFFF;
+}
+
+[data-theme="dark"] .score-text {
+    color: #AAB8D5;
+}
+
+/* SCORE DETAILS */
+
+[data-theme="dark"] .correct-card {
+    background: rgba(45, 155, 105, 0.17);
+    color: #6ED5A3;
+}
+
+[data-theme="dark"] .wrong-card {
+    background: rgba(230, 92, 101, 0.17);
+    color: #FF9298;
+}
+
+[data-theme="dark"] .detail-icon {
+    background: #101D49;
+}
+
+[data-theme="dark"] .total-questions {
+    color: #AAB8D5;
+}
+
+[data-theme="dark"] .total-questions strong {
+    color: #FFFFFF;
+}
+
+[data-theme="dark"] .result-message {
+    color: #D6FF3F;
+}
+
+/* LOGOUT BUTTON */
+
+[data-theme="dark"] .logout-btn {
+    background: #D6FF3F;
+    color: #20213B;
+    border-color: #D6FF3F;
+    box-shadow: 4px 4px 0 #4565E8;
+}
+
+[data-theme="dark"] .logout-btn:hover {
+    background: #B83DDB;
+    border-color: #B83DDB;
+    color: #FFFFFF;
+}
+
+/* ANSWERS SECTION */
+
+[data-theme="dark"] .answers-header h2 {
+    color: #FFFFFF;
+}
+
+[data-theme="dark"] .answers-header p {
+    color: #AAB8D5;
+}
+
+[data-theme="dark"] .answers-count {
+    background: #D6FF3F;
+    border-color: #D6FF3F;
+    color: #20213B;
+}
+
+/* ANSWERS LIST */
+
+[data-theme="dark"] .answers-list::-webkit-scrollbar-thumb {
+    background: #4565E8;
+}
+
+[data-theme="dark"] .answers-list::-webkit-scrollbar-track {
+    background: #0C1740;
+}
+
+/* ANSWER CARDS */
+
+[data-theme="dark"] .answer-card {
+    background: #0C1740;
+    border-color: #294A9B;
+}
+
+[data-theme="dark"] .answer-card:hover {
+    border-color: #4565E8;
+}
+
+[data-theme="dark"] .question-number {
+    color: #AAB8D5;
+}
+
+[data-theme="dark"] .question-text {
+    color: #FFFFFF;
+}
+
+/* CORRECT / INCORRECT STATUS */
+
+[data-theme="dark"] .answer-card.correct {
+    border-left-color: #2D9B69;
+}
+
+[data-theme="dark"] .answer-card.correct .answer-status {
+    background: rgba(45, 155, 105, 0.2);
+    color: #6ED5A3;
+}
+
+[data-theme="dark"] .answer-card.incorrect {
+    border-left-color: #E65C65;
+}
+
+[data-theme="dark"] .answer-card.incorrect .answer-status {
+    background: rgba(230, 92, 101, 0.2);
+    color: #FF9298;
+}
+
+/* ANSWER DETAILS */
+
+[data-theme="dark"] .answer-label {
+    color: #AAB8D5;
+}
+
+[data-theme="dark"] .user-answer {
+    color: #FFFFFF;
+}
+
+[data-theme="dark"] .correct-answer {
+    color: #6ED5A3;
+}
+
+/* FOOTER */
+
+[data-theme="dark"] .paper-footer {
+    border-top-color: rgba(197, 205, 224, 0.2);
+    color: #AAB8D5;
+}
+
+/* STICKERS */
+
+[data-theme="dark"] .sticker-star {
+    background: #D6FF3F;
+    color: #20213B;
+}
+
+[data-theme="dark"] .sticker-smile {
+    background: #FFB8C8;
+    color: #20213B;
+}
+
+[data-theme="dark"] .sticker-sparkle {
+    color: #B83DDB;
+}
+
+/* OUTSIDE DECORATIONS */
+
+[data-theme="dark"] .outside-star {
+    color: #D6FF3F;
+}
+
+/* RESPONSIVE DARK MODE */
+
+@media (max-width: 850px) {
+    [data-theme="dark"] .score-section {
+        border-bottom-color: rgba(197, 205, 224, 0.25);
+    }
+}
+
+/* THEME TOGGLE */
+
+.theme-toggle {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+
+    position: fixed;
+    top: 20px;
+    right: 25px;
+    z-index: 3000;
+
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    background: transparent !important;
+    background-image: none !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.8) !important;
+    border-radius: 50% !important;
+
+    box-shadow: none !important;
+    cursor: pointer;
+}
+
+.theme-toggle i {
+    font-family: "Font Awesome 6 Free" !important;
+    font-weight: 900 !important;
+    font-style: normal !important;
+    line-height: 1 !important;
+}
+
+.theme-toggle .sun-icon::before {
+    content: "\f185";
+}
+
+.theme-toggle .moon-icon::before {
+    content: "\f186";
+}
+
+.theme-icon {
+    position: absolute;
+    font-size: 22px;
+    opacity: 0;
+    transform: scale(0.85);
+    pointer-events: none;
+    transition: opacity 0.12s ease, transform 0.12s ease;
+}
+
+.theme-toggle .sun-icon {
+    color: #FFFFFF;
+    opacity: 1;
+    transform: scale(1);
+}
+
+.theme-toggle .moon-icon {
+    color: #D6FF3F;
+}
+
+[data-theme="dark"] .theme-toggle {
+    border-color: #D6FF3F !important;
+}
+
+[data-theme="dark"] .theme-toggle .sun-icon {
+    opacity: 0;
+    transform: scale(0.85);
+}
+
+[data-theme="dark"] .theme-toggle .moon-icon {
+    opacity: 1;
+    transform: scale(1);
+}
+[data-theme="dark"] .result-paper {
+    position: relative;
+    isolation: isolate;
+    background: #4565E8;
+    border: none;
+}
+
+[data-theme="dark"] .result-paper::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #4565E8;
+    clip-path: inherit;
+    z-index: 0;
+    pointer-events: none;
+}
+
+[data-theme="dark"] .result-paper::after {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    background: #101D49;
+    clip-path: inherit;
+    z-index: 1;
+    pointer-events: none;
+}
+
+[data-theme="dark"] .top-bar,
+[data-theme="dark"] .result-content,
+[data-theme="dark"] .paper-footer {
+    position: relative;
+    z-index: 2;
+}
+
+[data-theme="dark"] .sticker,
+[data-theme="dark"] .outside-star {
+    z-index: 5;
+}

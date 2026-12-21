@@ -5,12 +5,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Examly · Exam Time</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
     <link rel="stylesheet" href="exam.css">
     <link rel="stylesheet" href="../../global.css">
 </head>
 
 <body>
-
+    <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark mode"
+        title="Switch to dark mode">
+        <i class="fa-solid fa-sun theme-icon sun-icon"></i>
+        <i class="fa-solid fa-moon theme-icon moon-icon"></i>
+    </button>
     <main class="page">
 
         <div class="decoration star star-one">✳</div>
@@ -137,7 +142,8 @@
                     The exam runs in <strong>fullscreen</strong>. Exiting fullscreen will submit your attempt.
                 </li>
                 <li>
-                    <strong>Switching tabs</strong> or switching to another app/window will submit your attempt immediately.
+                    <strong>Switching tabs</strong> or switching to another app/window will submit your attempt
+                    immediately.
                 </li>
                 <li>
                     <strong>Refreshing, closing, or leaving</strong> the page will submit your attempt.
@@ -146,7 +152,8 @@
                     <strong>Right-click</strong> and <strong>keyboard shortcuts</strong> are disabled during the exam.
                 </li>
                 <li>
-                    The timer starts as soon as you click start and runs for <strong>30 minutes</strong>. When time runs out, the exam is submitted automatically.
+                    The timer starts as soon as you click start and runs for <strong>30 minutes</strong>. When time runs
+                    out, the exam is submitted automatically.
                 </li>
             </ul>
 
@@ -160,6 +167,7 @@
 
     <script src="../../js/questions.js"></script>
     <script src="./exam.js"></script>
+    <script src="../../js/theme.js" defer></script>
 
 </body>
 

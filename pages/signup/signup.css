@@ -1,4 +1,9 @@
+
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+/* =====================================
+   EXAMLY - SIGNUP PAGE
+===================================== */
 
 :root {
     --blue: #4565E8;
@@ -12,7 +17,51 @@
     --border: #E8E1D5;
     --white: #FFFFFF;
     --error: #E5484D;
+
+    --page-bg: #4565E8;
+    --card-bg: #FFF9E9;
+    --left-bg: #FFF9E9;
+    --right-bg: #FFF9E9;
+
+    --heading-color: #20213B;
+    --body-text: #858292;
+    --input-bg: #FFFFFF;
+    --input-text: #20213B;
+    --input-border: #E8E1D5;
+    --label-color: #20213B;
+
+    --shadow: 12px 14px 0 rgba(24, 39, 112, 0.2);
 }
+
+/* =====================================
+   DARK THEME VARIABLES
+===================================== */
+
+[data-theme="dark"] {
+    color-scheme: dark;
+
+    --page-bg: #050B25;
+    --card-bg: #101D49;
+    --left-bg: #101D49;
+    --right-bg: #101D49;
+
+    --heading-color: #FFFFFF;
+    --body-text: #C5CDE0;
+
+    --input-bg: #0C1740;
+    --input-text: #FFFFFF;
+    --input-border: #294A9B;
+    --label-color: #FFFFFF;
+
+    --gray: #B9C5E8;
+    --border: #294A9B;
+
+    --shadow: 12px 14px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* =====================================
+   RESET & BODY
+===================================== */
 
 * {
     margin: 0;
@@ -28,11 +77,15 @@ body {
     align-items: center;
     justify-content: center;
 
-    background: var(--blue);
-    color: var(--ink);
+    background: var(--page-bg);
+    color: var(--heading-color);
 
     font-family: 'DM Sans', sans-serif;
     overflow-x: hidden;
+
+    transition:
+        background 0.5s ease,
+        color 0.5s ease;
 }
 
 a {
@@ -45,6 +98,107 @@ input {
     font: inherit;
 }
 
+/* =====================================
+   THEME TOGGLE
+===================================== */
+
+.theme-toggle {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    z-index: 999999;
+
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+    margin: 0;
+
+    background: transparent;
+    color: #FFFFFF;
+
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+
+    outline: none;
+    box-shadow: none;
+
+    cursor: pointer;
+
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.theme-toggle:active {
+    transform: scale(0.94);
+}
+
+.theme-icon {
+    position: absolute;
+    display: block;
+
+    font-size: 22px;
+    line-height: 1;
+
+    opacity: 0;
+    transform: scale(0.85);
+
+    pointer-events: none;
+
+    transition:
+        opacity 0.12s ease,
+        transform 0.12s ease;
+}
+
+/* Light Mode */
+
+.theme-toggle .sun-icon {
+    color: #FFFFFF;
+    opacity: 1;
+    transform: scale(1);
+}
+
+.theme-toggle .moon-icon {
+    color: #D6FF3F;
+    opacity: 0;
+    transform: scale(0.85);
+}
+
+/* Dark Mode */
+
+[data-theme="dark"] .theme-toggle {
+    border-color: #D6FF3F;
+    color: #D6FF3F;
+}
+
+[data-theme="dark"] .theme-toggle:hover {
+    background: rgba(214, 255, 63, 0.08);
+}
+
+[data-theme="dark"] .theme-toggle .sun-icon {
+    opacity: 0;
+    transform: scale(0.85);
+}
+
+[data-theme="dark"] .theme-toggle .moon-icon {
+    color: #D6FF3F;
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* =====================================
+   SPLIT CARD
+===================================== */
+
 .split {
     width: 100%;
     max-width: 1200px;
@@ -54,9 +208,8 @@ input {
     position: relative;
     overflow: hidden;
 
-    background: var(--cream);
-
-    box-shadow: 12px 14px 0 rgba(24, 39, 112, 0.2);
+    background: var(--card-bg);
+    box-shadow: var(--shadow);
 
     clip-path: polygon(
         0% 2%, 4% 0%, 8% 2%, 12% 0%,
@@ -85,9 +238,66 @@ input {
     );
 
     animation: cardAppear 0.7s ease both;
+
+    transition:
+        background 0.5s ease,
+        box-shadow 0.5s ease;
 }
 
-/* LEFT SIDE */
+/* =====================================
+   BLUE PAPER STROKE - DARK MODE
+===================================== */
+
+[data-theme="dark"] .split {
+    position: relative;
+    isolation: isolate;
+
+    background: #4565E8;
+    padding: 0;
+
+    box-shadow: 12px 14px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* Blue outer layer */
+
+[data-theme="dark"] .split::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: #4565E8;
+    clip-path: inherit;
+
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Dark inner paper */
+
+[data-theme="dark"] .split::after {
+    content: "";
+    position: absolute;
+    inset: 3px;
+
+    background: #101D49;
+    clip-path: inherit;
+
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Keep content above paper layers */
+
+.split > .left,
+.split > .right {
+    position: relative;
+    z-index: 2;
+}
+
+/* =====================================
+   LEFT SIDE
+===================================== */
+
 .left {
     flex: 1;
     min-width: 0;
@@ -101,8 +311,12 @@ input {
     flex-direction: column;
     justify-content: center;
 
-    background: var(--cream);
-    color: var(--ink);
+    background: var(--left-bg);
+    color: var(--heading-color);
+
+    transition:
+        background 0.5s ease,
+        color 0.5s ease;
 }
 
 .left-content {
@@ -150,6 +364,8 @@ input {
     font-size: 10px;
     font-weight: 800;
     letter-spacing: 1.5px;
+
+    transition: 0.5s ease;
 }
 
 .hero-text h2 {
@@ -160,8 +376,10 @@ input {
 
     letter-spacing: -1.5px;
 
-    color: var(--ink);
+    color: var(--heading-color);
     margin-bottom: 22px;
+
+    transition: color 0.5s ease;
 }
 
 .hero-text p {
@@ -170,7 +388,9 @@ input {
     font-size: 14px;
     line-height: 1.9;
 
-    color: var(--gray);
+    color: var(--body-text);
+
+    transition: color 0.5s ease;
 }
 
 .hero-footer {
@@ -195,6 +415,8 @@ input {
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 1px;
+
+    transition: color 0.5s ease;
 }
 
 .left::after {
@@ -212,7 +434,10 @@ input {
     animation: rotateSticker 8s linear infinite;
 }
 
-/* RIGHT SIDE */
+/* =====================================
+   RIGHT SIDE
+===================================== */
+
 .right {
     flex: 1;
     min-width: 0;
@@ -225,7 +450,9 @@ input {
 
     padding: 55px 50px;
 
-    background: var(--cream);
+    background: var(--right-bg);
+
+    transition: background 0.5s ease;
 }
 
 .form-box {
@@ -245,17 +472,25 @@ input {
 
     letter-spacing: -1.5px;
 
-    color: var(--ink);
+    color: var(--heading-color);
     margin-bottom: 10px;
+
+    transition: color 0.5s ease;
 }
 
 .subtitle {
     font-size: 13px;
     line-height: 1.7;
 
-    color: var(--gray);
+    color: var(--body-text);
     margin-bottom: 35px;
+
+    transition: color 0.5s ease;
 }
+
+/* =====================================
+   FORM FIELDS
+===================================== */
 
 form {
     display: flex;
@@ -278,19 +513,29 @@ form {
 .field label {
     font-size: 12px;
     font-weight: 800;
-    color: var(--ink);
+    color: var(--label-color);
+
+    transition: color 0.5s ease;
 }
 
 .field input {
     width: 100%;
     padding: 15px 16px;
-    border: 1.5px solid var(--border);
+
+    border: 1.5px solid var(--input-border);
     border-radius: 8px;
-    background: var(--white);
-    color: var(--ink);
+
+    background: var(--input-bg);
+    color: var(--input-text);
+
     font-size: 13px;
     outline: none;
-    transition: 0.25s ease;
+
+    transition:
+        background 0.5s ease,
+        color 0.5s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
 }
 
 .field input::placeholder {
@@ -313,6 +558,10 @@ form {
     font-size: 11px;
 }
 
+/* =====================================
+   PASSWORD
+===================================== */
+
 .pw-wrap {
     position: relative;
 }
@@ -327,16 +576,22 @@ form {
     top: 50%;
     right: 14px;
     transform: translateY(-50%);
+
     width: 26px;
     height: 26px;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     background: transparent;
     border: none;
+
     color: #999;
+
     padding: 0;
     cursor: pointer;
+
     transition: color 0.2s ease;
 }
 
@@ -350,19 +605,29 @@ form {
     height: 20px;
 }
 
+/* =====================================
+   SIGNUP BUTTON
+===================================== */
+
 .btn {
     width: 100%;
     margin-top: 7px;
     padding: 15px 20px;
+
     background: var(--lime);
     color: var(--ink);
+
     border: 2px solid var(--ink);
     border-radius: 8px;
+
     font-family: 'Space Grotesk', sans-serif;
     font-size: 14px;
     font-weight: 800;
+
     cursor: pointer;
+
     box-shadow: 5px 5px 0 var(--ink);
+
     transition: 0.25s ease;
 }
 
@@ -377,11 +642,18 @@ form {
     box-shadow: 1px 1px 0 var(--ink);
 }
 
+/* =====================================
+   LOGIN LINK
+===================================== */
+
 .login-link {
     margin-top: 28px;
     text-align: center;
+
     font-size: 12px;
-    color: var(--gray);
+    color: var(--body-text);
+
+    transition: color 0.5s ease;
 }
 
 .login-link a {
@@ -396,14 +668,167 @@ form {
 
 .right::after {
     content: "✦";
+
     position: absolute;
     right: 9%;
     bottom: 13%;
+
     color: var(--purple);
     font-size: 35px;
+
     pointer-events: none;
+
     animation: floatSticker 3s ease-in-out infinite;
 }
+
+/* =====================================
+   DARK MODE
+===================================== */
+
+[data-theme="dark"] body {
+    background:
+        radial-gradient(
+            circle at top left,
+            rgba(41, 71, 200, 0.65),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at bottom right,
+            rgba(41, 71, 200, 0.45),
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #050B25,
+            #080F2C 55%,
+            #101D49
+        );
+
+    background-attachment: fixed;
+}
+
+/* Transparent sections reveal the inner paper layer */
+
+[data-theme="dark"] .left,
+[data-theme="dark"] .right {
+    background: transparent;
+}
+
+/* Logo */
+
+[data-theme="dark"] .left .logo {
+    color: #FFFFFF;
+}
+
+[data-theme="dark"] .left .logo span {
+    color: #4565E8;
+}
+
+/* Welcome tag */
+
+[data-theme="dark"] .welcome-tag {
+    color: #D6FF3F;
+
+    background: rgba(214, 255, 63, 0.05);
+    border: 1px solid rgba(214, 255, 63, 0.7);
+
+    box-shadow: 0 0 8px rgba(214, 255, 63, 0.08);
+}
+
+/* Text */
+
+[data-theme="dark"] .hero-text h2,
+[data-theme="dark"] .form-box h1 {
+    color: #FFFFFF;
+}
+
+[data-theme="dark"] .hero-text p,
+[data-theme="dark"] .subtitle,
+[data-theme="dark"] .login-link {
+    color: #C5CDE0;
+}
+
+/* Footer */
+
+[data-theme="dark"] .hero-footer p {
+    color: #D6FF3F;
+}
+
+[data-theme="dark"] .hero-footer .line {
+    background: #D6FF3F;
+}
+
+/* Inputs */
+
+[data-theme="dark"] .field label {
+    color: #FFFFFF;
+}
+
+[data-theme="dark"] .field input {
+    background: #0C1740;
+    border-color: #294A9B;
+    color: #FFFFFF;
+}
+
+[data-theme="dark"] .field input::placeholder {
+    color: #9AAAD2;
+}
+
+[data-theme="dark"] .field input:focus {
+    border-color: #4565E8;
+    box-shadow: 0 0 0 3px rgba(69, 101, 232, 0.2);
+}
+
+/* Password eye */
+
+[data-theme="dark"] .eye {
+    color: #B9C5E8;
+}
+
+[data-theme="dark"] .eye:hover,
+[data-theme="dark"] .eye.on {
+    color: #D6FF3F;
+}
+
+/* Button */
+
+[data-theme="dark"] .btn {
+    background: #D6FF3F;
+    color: #20213B;
+
+    border-color: #D6FF3F;
+
+    box-shadow: 5px 5px 0 #4565E8;
+}
+
+[data-theme="dark"] .btn:hover {
+    background: #E5FF83;
+    box-shadow: 2px 2px 0 #4565E8;
+}
+
+/* Links */
+
+[data-theme="dark"] .login-link a {
+    color: #D6FF3F;
+}
+
+[data-theme="dark"] .login-link a:hover {
+    color: #FFFFFF;
+}
+
+/* Decorations */
+
+[data-theme="dark"] .left::after {
+    color: #D6FF3F;
+}
+
+[data-theme="dark"] .right::after {
+    color: #B83DDB;
+}
+
+/* =====================================
+   ANIMATIONS
+===================================== */
 
 @keyframes cardAppear {
     from {
@@ -445,8 +870,11 @@ form {
     }
 }
 
-@media (max-width: 900px) {
+/* =====================================
+   RESPONSIVE
+===================================== */
 
+@media (max-width: 900px) {
     body {
         padding: 25px 15px;
     }
@@ -478,10 +906,25 @@ form {
     }
 }
 
-@media (max-width: 500px) {
+/* =====================================
+   MOBILE
+===================================== */
 
+@media (max-width: 500px) {
     body {
         padding: 15px 10px;
+    }
+
+    .theme-toggle {
+        top: 15px;
+        right: 15px;
+
+        width: 40px;
+        height: 40px;
+    }
+
+    .theme-icon {
+        font-size: 21px;
     }
 
     .split {
@@ -531,5 +974,23 @@ form {
 
     .row {
         flex-direction: column;
+    }
+}
+
+/* =====================================
+   REDUCED MOTION
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .theme-toggle,
+    .theme-icon {
+        transition: none;
+    }
+
+    .split,
+    .form-box,
+    .left::after,
+    .right::after {
+        animation: none;
     }
 }

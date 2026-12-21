@@ -1,23 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
-:root {
-    --blue: #4565E8;
-    --dark-blue: #2947C8;
-    --cream: #FFF9E9;
-    --purple: #B83DDB;
-    --purple-dark: #7625C7;
-    --lime: #D6FF3F;
-    --ink: #20213B;
-    --gray: #858292;
-    --border: #E8E1D5;
-    --white: #FFFFFF;
-}
+/* =====================================
+   EXAMLY - MAIN PAGE STYLES
+===================================== */
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+/* BODY */
 
 body {
     min-height: 100vh;
@@ -27,11 +13,13 @@ body {
     align-items: center;
     justify-content: center;
 
-    background: var(--blue);
-    color: var(--ink);
+    background: var(--bg-primary);
+    color: var(--text-primary);
 
     font-family: 'DM Sans', sans-serif;
     overflow-x: hidden;
+
+    transition: background 0.5s ease, color 0.5s ease;
 }
 
 a {
@@ -39,9 +27,166 @@ a {
     color: inherit;
 }
 
-/* HERO */
+/* =====================================
+   THEME TOGGLE - FONT AWESOME
+===================================== */
+
+.theme-toggle {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    left: auto;
+
+    z-index: 999999;
+
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+    margin: 0;
+
+    background: transparent;
+    color: #FFFFFF;
+
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+
+    outline: none;
+    box-shadow: none;
+
+    cursor: pointer;
+
+    transition:
+        color 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.theme-toggle:active {
+    transform: scale(0.94);
+}
+
+/* Icons */
+
+.theme-icon {
+    position: absolute;
+
+    display: block;
+    font-size: 22px;
+    line-height: 1;
+
+    opacity: 0;
+    transform: scale(0.85);
+
+    pointer-events: none;
+
+    transition:
+        opacity 0.12s ease,
+        transform 0.12s ease;
+}
+
+/* LIGHT MODE */
+
+.theme-toggle .sun-icon {
+    color: #FFFFFF;
+    opacity: 1;
+    transform: scale(1);
+}
+
+.theme-toggle .moon-icon {
+    color: #D6FF3F;
+    opacity: 0;
+    transform: scale(0.85);
+}
+
+/* DARK MODE */
+
+[data-theme="dark"] .theme-toggle {
+    border-color: #D6FF3F;
+    color: #D6FF3F;
+}
+
+[data-theme="dark"] .theme-toggle:hover {
+    background: rgba(214, 255, 63, 0.08);
+}
+
+[data-theme="dark"] .theme-toggle .sun-icon {
+    opacity: 0;
+    transform: scale(0.85);
+}
+
+[data-theme="dark"] .theme-toggle .moon-icon {
+    color: #D6FF3F;
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* =====================================
+   SOFT PAPER MORPH TRANSITION
+===================================== */
+
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+}
+
+::view-transition-group(hero-sheet) {
+    z-index: 10;
+    animation-duration: 0.75s;
+    animation-timing-function: cubic-bezier(.22, 1, .36, 1);
+}
+
+::view-transition-old(hero-sheet) {
+    animation: paperFadeOut 0.65s ease both;
+}
+
+::view-transition-new(hero-sheet) {
+    animation: paperMorphIn 0.75s cubic-bezier(.22, 1, .36, 1) both;
+    transform-origin: center;
+}
+
+@keyframes paperFadeOut {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    to {
+        opacity: 0;
+        transform: scale(0.985);
+    }
+}
+
+@keyframes paperMorphIn {
+    from {
+        opacity: 0;
+        transform: scale(1.015);
+        filter: brightness(1.08);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+        filter: brightness(1);
+    }
+}
+
+/* =====================================
+   HERO SHAPE
+===================================== */
+
 .hero {
     position: relative;
+    isolation: isolate;
+
     width: 100%;
     max-width: 1200px;
     min-height: 680px;
@@ -50,10 +195,8 @@ a {
     align-items: center;
     justify-content: center;
 
-    overflow: hidden;
-
-    background: var(--cream);
-    box-shadow: 12px 14px 0 rgba(24, 39, 112, 0.2);
+    background: var(--bg-secondary);
+    color: var(--text-primary);
 
     clip-path: polygon(
         0% 2%, 4% 0%, 8% 2%, 12% 0%,
@@ -81,13 +224,40 @@ a {
         2% 10%
     );
 
+    view-transition-name: hero-sheet;
+
     animation: cardAppear 0.7s ease both;
+
+    transition:
+        background 0.5s ease,
+        color 0.5s ease;
 }
 
-/* HERO CARD CONTENT */
+/* =====================================
+   HERO INNER LAYER
+===================================== */
+
+.hero::before {
+    content: "";
+
+    display: none;
+
+    position: absolute;
+    inset: 3px;
+    z-index: 0;
+
+    background: var(--bg-secondary);
+
+    clip-path: inherit;
+}
+
+/* =====================================
+   HERO CARD
+===================================== */
+
 .hero-card {
     position: relative;
-    z-index: 2;
+    z-index: 1;
 
     width: 100%;
     max-width: 720px;
@@ -103,27 +273,39 @@ a {
     animation: formAppear 0.8s ease both;
 }
 
-.hero-card::after {
-    content: "✦";
-    position: absolute;
-    right: 8%;
-    bottom: 12%;
-    color: var(--purple);
-    font-size: 35px;
-    pointer-events: none;
-    animation: floatSticker 3s ease-in-out infinite;
-}
-
 .hero-card::before {
     content: "✳";
+
     position: absolute;
     left: 6%;
     top: 10%;
+
     color: var(--lime);
     font-size: 42px;
+
     pointer-events: none;
+
     animation: rotateSticker 8s linear infinite;
 }
+
+.hero-card::after {
+    content: "✦";
+
+    position: absolute;
+    right: 8%;
+    bottom: 12%;
+
+    color: var(--purple);
+    font-size: 35px;
+
+    pointer-events: none;
+
+    animation: floatSticker 3s ease-in-out infinite;
+}
+
+/* =====================================
+   WELCOME TAG
+===================================== */
 
 .welcome-tag {
     display: inline-block;
@@ -140,24 +322,38 @@ a {
     font-size: 10px;
     font-weight: 800;
     letter-spacing: 1.5px;
+
+    transition: 0.5s ease;
 }
+
+/* =====================================
+   HEADING
+===================================== */
 
 .hero-content h1 {
     font-family: 'Space Grotesk', sans-serif;
+
     font-size: clamp(56px, 9vw, 100px);
     font-weight: 800;
 
     letter-spacing: -4px;
     line-height: 1;
 
-    color: var(--ink);
+    color: var(--text-primary);
 
     margin-bottom: 22px;
+
+    transition: color 0.5s ease;
 }
 
 .hero-content h1 span {
     color: var(--blue);
+    transition: color 0.5s ease;
 }
+
+/* =====================================
+   TAGLINE
+===================================== */
 
 .tagline {
     max-width: 480px;
@@ -165,12 +361,17 @@ a {
     font-size: 15px;
     line-height: 1.9;
 
-    color: var(--gray);
+    color: var(--text-secondary);
 
     margin-bottom: 40px;
+
+    transition: color 0.5s ease;
 }
 
-/* BUTTONS */
+/* =====================================
+   MAIN BUTTONS
+===================================== */
+
 .buttons {
     display: flex;
     justify-content: center;
@@ -179,55 +380,117 @@ a {
 }
 
 .btn {
-    padding: 15px 38px;
+    min-width: 165px;
+    padding: 16px 30px;
 
-    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    border-radius: 13px;
 
     font-family: 'Space Grotesk', sans-serif;
     font-size: 14px;
-    font-weight: 800;
+    font-weight: 700;
 
     cursor: pointer;
-    transition: 0.25s ease;
+    text-decoration: none;
+
+    transition:
+        transform 0.25s ease,
+        background 0.5s ease,
+        color 0.5s ease,
+        border-color 0.5s ease,
+        box-shadow 0.5s ease;
 }
 
+/* LOGIN */
+
 .login {
-    background: var(--lime);
-    color: var(--ink);
-    border: 2px solid var(--ink);
-    box-shadow: 5px 5px 0 var(--ink);
+    background: #4565E8;
+    color: #FFFFFF;
+
+    border: 1px solid #4565E8;
+    box-shadow: 0 5px 14px rgba(69, 101, 232, 0.22);
 }
 
 .login:hover {
-    background: #C8F52F;
-    transform: translate(3px, 3px);
-    box-shadow: 2px 2px 0 var(--ink);
+    background: #2947C8;
+    border-color: #2947C8;
+
+    transform: translateY(-3px);
+    box-shadow: 0 9px 20px rgba(69, 101, 232, 0.3);
 }
 
 .login:active {
-    transform: translate(4px, 4px);
-    box-shadow: 1px 1px 0 var(--ink);
+    transform: translateY(-1px);
 }
 
-.signup {
-    background: var(--white);
-    color: var(--ink);
-    border: 2px solid var(--ink);
-    box-shadow: 5px 5px 0 var(--ink);
+/* SIGNUP & LOGOUT */
+
+.signup,
+.logout {
+    background: transparent;
+    color: #2947C8;
+
+    border: 1px solid #4565E8;
+    box-shadow: none;
 }
 
-.signup:hover {
-    background: var(--cream);
-    transform: translate(3px, 3px);
-    box-shadow: 2px 2px 0 var(--ink);
+.signup:hover,
+.logout:hover {
+    background: rgba(69, 101, 232, 0.08);
+    transform: translateY(-3px);
 }
 
-.signup:active {
-    transform: translate(4px, 4px);
-    box-shadow: 1px 1px 0 var(--ink);
+.signup:active,
+.logout:active {
+    transform: translateY(-1px);
 }
 
-/* HERO FOOTER */
+/* RESULTS */
+
+.results {
+    background: #B83DDB;
+    color: #FFFFFF;
+
+    border: 1px solid #B83DDB;
+    box-shadow: 0 5px 14px rgba(184, 61, 219, 0.2);
+}
+
+.results:hover {
+    background: #7625C7;
+    border-color: #7625C7;
+
+    transform: translateY(-3px);
+    box-shadow: 0 9px 20px rgba(184, 61, 219, 0.25);
+}
+
+/* =====================================
+   LOGGED IN AREA
+===================================== */
+
+.logged-in {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+}
+
+.user-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+
+    color: var(--text-primary);
+    transition: color 0.5s ease;
+}
+
+/* =====================================
+   HERO FOOTER
+===================================== */
+
 .hero-footer {
     display: flex;
     align-items: center;
@@ -250,9 +513,14 @@ a {
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 1px;
+
+    transition: color 0.5s ease;
 }
 
-/* ANIMATIONS */
+/* =====================================
+   ANIMATIONS
+===================================== */
+
 @keyframes cardAppear {
     from {
         opacity: 0;
@@ -293,15 +561,150 @@ a {
     }
 }
 
-/* RESPONSIVE */
-@media (max-width: 900px) {
+/* =====================================
+   DARK MODE
+===================================== */
 
+[data-theme="dark"] body {
+    background:
+        radial-gradient(
+            circle at top left,
+            rgba(41, 71, 200, 0.65),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at bottom right,
+            rgba(41, 71, 200, 0.45),
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #050B25,
+            #080F2C 55%,
+            #101D49
+        );
+
+    background-attachment: fixed;
+}
+
+/* Hero */
+
+[data-theme="dark"] .hero {
+    background: #4565E8;
+}
+
+[data-theme="dark"] .hero::before {
+    display: block;
+
+    background: linear-gradient(
+        145deg,
+        #111F50,
+        #0D1942 55%,
+        #101D49
+    );
+}
+
+/* Welcome Tag */
+
+[data-theme="dark"] .welcome-tag {
+    color: #D6FF3F;
+
+    background: rgba(214, 255, 63, 0.05);
+    border: 1px solid rgba(214, 255, 63, 0.7);
+
+    box-shadow: 0 0 8px rgba(214, 255, 63, 0.08);
+}
+
+/* Heading */
+
+[data-theme="dark"] .hero-content h1 {
+    color: #FFFFFF;
+}
+
+[data-theme="dark"] .hero-content h1 span {
+    color: #4565E8;
+}
+
+/* Tagline */
+
+[data-theme="dark"] .tagline {
+    color: #C5CDE0;
+}
+
+/* Primary Button */
+
+[data-theme="dark"] .login {
+    background: #D6FF3F;
+    color: #20213B;
+
+    border-color: #D6FF3F;
+    box-shadow: 0 5px 18px rgba(214, 255, 63, 0.13);
+}
+
+[data-theme="dark"] .login:hover {
+    background: #E5FF83;
+    border-color: #E5FF83;
+
+    box-shadow: 0 9px 22px rgba(214, 255, 63, 0.2);
+}
+
+/* Secondary Button */
+
+[data-theme="dark"] .signup,
+[data-theme="dark"] .logout {
+    background: transparent;
+    color: #FFFFFF;
+
+    border: 1px solid #8295D8;
+}
+
+[data-theme="dark"] .signup:hover,
+[data-theme="dark"] .logout:hover {
+    background: rgba(69, 101, 232, 0.18);
+    border-color: #4565E8;
+}
+
+/* Results */
+
+[data-theme="dark"] .results {
+    background: #B83DDB;
+    color: #FFFFFF;
+    border-color: #B83DDB;
+}
+
+/* User Name */
+
+[data-theme="dark"] .user-name {
+    color: #FFFFFF;
+}
+
+/* Footer */
+
+[data-theme="dark"] .hero-footer p {
+    color: #D6FF3F;
+}
+
+/* Decorations */
+
+[data-theme="dark"] .hero-card::before {
+    color: #D6FF3F;
+}
+
+[data-theme="dark"] .hero-card::after {
+    color: #B83DDB;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 900px) {
     body {
         padding: 25px 15px;
     }
 
     .hero {
-        min-height: auto;
+        min-height: 600px;
     }
 
     .hero-card {
@@ -319,9 +722,23 @@ a {
 }
 
 @media (max-width: 500px) {
-
     body {
         padding: 15px 10px;
+    }
+
+    .theme-toggle {
+        top: 15px;
+        right: 15px;
+        width: 40px;
+        height: 40px;
+    }
+
+    .theme-icon {
+        font-size: 21px;
+    }
+
+    .hero {
+        min-height: 550px;
     }
 
     .hero-card {
@@ -338,13 +755,12 @@ a {
     }
 
     .buttons {
-        flex-direction: column;
         width: 100%;
+        flex-direction: column;
     }
 
     .btn {
         width: 100%;
-        text-align: center;
     }
 
     .hero-card::before,
@@ -353,59 +769,18 @@ a {
     }
 }
 
-.logged-in {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 18px;
-}
+/* =====================================
+   REDUCED MOTION
+===================================== */
 
-.user-name {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--ink);
-}
+@media (prefers-reduced-motion: reduce) {
+    .theme-toggle,
+    .theme-icon {
+        transition: none;
+    }
 
-.results {
-    background: var(--purple);
-    color: var(--white);
-    border: 2px solid var(--ink);
-    box-shadow: 5px 5px 0 var(--ink);
-}
-
-.results:hover {
-    background: var(--purple-dark);
-    transform: translate(3px, 3px);
-    box-shadow: 2px 2px 0 var(--ink);
-}
-
-.results:active {
-    transform: translate(4px, 4px);
-    box-shadow: 1px 1px 0 var(--ink);
-}
-
-.logout {
-    background: var(--white);
-    color: var(--ink);
-    border: 2px solid var(--ink);
-    box-shadow: 5px 5px 0 var(--ink);
-    padding: 15px 38px;
-    border-radius: 8px;
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 14px;
-    font-weight: 800;
-    cursor: pointer;
-    transition: 0.25s ease;
-}
-
-.logout:hover {
-    background: #ffe8e8;
-    transform: translate(3px, 3px);
-    box-shadow: 2px 2px 0 var(--ink);
-}
-
-.logout:active {
-    transform: translate(4px, 4px);
-    box-shadow: 1px 1px 0 var(--ink);
+    ::view-transition-new(hero-sheet),
+    ::view-transition-old(hero-sheet) {
+        animation-duration: 0.01ms;
+    }
 }

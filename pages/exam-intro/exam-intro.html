@@ -1,18 +1,26 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Examly | Ready?</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
   <link rel="stylesheet" href="exam-intro.css">
   <link rel="stylesheet" href="../../global.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
 </head>
-<body>
 
+<body>
+  <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark mode"
+    title="Switch to dark mode">
+    <i class="fa-solid fa-sun theme-icon sun-icon"></i>
+    <i class="fa-solid fa-moon theme-icon moon-icon"></i>
+  </button>
   <main class="intro-container">
 
     <div class="paper">
@@ -80,7 +88,7 @@
 
   </main>
 
-   <!-- CONFIRM MODAL -->
+  <!-- CONFIRM MODAL -->
   <div class="modal-overlay" id="examModal" aria-hidden="true">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-icon">⚠</div>
@@ -104,5 +112,7 @@
   </div>
 
   <script src="exam-intro.js"></script>
+  <script src="../../js/theme.js" defer></script>
 </body>
+
 </html>
