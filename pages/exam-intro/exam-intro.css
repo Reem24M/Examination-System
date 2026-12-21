@@ -1,20 +1,4 @@
-<<<<<<< HEAD
-=======
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
 
-:root {
-  --blue: #4565E8;
-  --dark-blue: #2947C8;
-  --cream: #FFF9E9;
-  --purple: #B83DDB;
-  --lime: #D6FF3F;
-  --ink: #20213B;
-}
->>>>>>> d68d83ffa429dbb644aa71f73d90a6e1c068246f
 
 body {
     min-height: 100vh;

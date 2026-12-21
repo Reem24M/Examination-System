@@ -43,16 +43,17 @@ const questions = [
         ],
         correctAnswer: "push()"
     },
+
     {
         id: 5,
-        question: "Which HTML tag is used to create a hyperlink?",
+        question: "Which HTML tag is used to display an image?",
         options: [
-            "<\u00adlink>",
-            "<\u00ada>",
-            "<\u00adhref>",
-            "<\u00adurl>"
+            "img",
+            "image",
+            "picture",
+            "src"
         ],
-        correctAnswer: "<\u00ada>"
+        correctAnswer: "img"
     },
     {
         id: 6,

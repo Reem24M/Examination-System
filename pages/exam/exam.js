@@ -229,74 +229,99 @@ subBtn.addEventListener("click", () => {
 
 /* ---------- FINISH EXAM ---------- */
 
+
 function finishExam() {
-  if (isSubmitting) return;
+    if (isSubmitting) return;
 
-  isSubmitting = true;
+    isSubmitting = true;
 
-  clearInterval(timerInterval);
-  clearInterval(timeupInterval);
+    clearInterval(timerInterval);
+    clearInterval(timeupInterval);
 
-  let score = 0;
+    let score = 0;
 
-  questions.forEach((question) => {
-    if (userAnswers[question.id] === question.correctAnswer) {
-      score++;
+    questions.forEach((question) => {
+        if (userAnswers[question.id] === question.correctAnswer) {
+            score++;
+        }
+    });
+
+    const currentUser = JSON.parse(
+        sessionStorage.getItem("user")
+    );
+
+    if (!currentUser) {
+        console.error("User not found in sessionStorage");
+        isSubmitting = false;
+        return;
     }
-  });
 
-  const currentUser = JSON.parse(sessionStorage.getItem("user"));
-<<<<<<< HEAD
+    const users = JSON.parse(
+        localStorage.getItem("users")
+    ) || [];
 
-  if (!currentUser) {
-    alert("Please login first");
-    return;
-  }
-=======
-  if (!currentUser) return;
->>>>>>> d68d83ffa429dbb644aa71f73d90a6e1c068246f
+    const userIndex = users.findIndex(
+        (user) =>
+            user.email.trim().toLowerCase() ===
+            currentUser.email.trim().toLowerCase()
+    );
 
-  const users = JSON.parse(localStorage.getItem("users")) || [];
+    if (userIndex === -1) {
+        console.error("User not found in localStorage");
+        isSubmitting = false;
+        return;
+    }
 
-  const userIndex = users.findIndex(
-    (user) => user.email.toLowerCase() === currentUser.email.toLowerCase()
-  );
+    const user = users[userIndex];
 
-  if (userIndex === -1) return;
+    user.attempts ||= [];
 
-  const user = users[userIndex];
+    const alreadySaved = user.attempts.some(
+        (attempt) =>
+            attempt.examId === 1 && attempt.isCompleted
+    );
 
-  user.attempts ||= [];
+    if (!alreadySaved) {
+        const result = {
+            examId: 1,
+            score: score,
+            totalQuestions: questions.length,
+            percentage: (score / questions.length) * 100,
+            isCompleted: true,
+            answers: { ...userAnswers }
+        };
 
-  const alreadySaved = user.attempts.some(
-    (attempt) => attempt.examId === 1 && attempt.isCompleted
-  );
+        user.attempts.push(result);
+    }
 
-  if (!alreadySaved) {
-    const result = {
-      examId: 1,
-      score: score,
-      totalQuestions: questions.length,
-      percentage: (score / questions.length) * 100,
-      isCompleted: true,
-      answers: userAnswers
-    };
-
-    user.attempts.push(result);
+    // Always update exam status
     user.hasTakenExam = true;
 
-    localStorage.setItem("users", JSON.stringify(users));
-    sessionStorage.setItem("user", JSON.stringify(user));
-  }
+    // Save updated user data
+    users[userIndex] = user;
 
-  if (document.fullscreenElement) {
-    document.exitFullscreen().catch(() => {});
-  }
+    localStorage.setItem(
+        "users",
+        JSON.stringify(users)
+    );
 
-  localStorage.removeItem(examStartKey);
+    sessionStorage.setItem(
+        "user",
+        JSON.stringify(user)
+    );
 
-  window.location.replace("../result/result.html");
+    // Remove exam timer
+    localStorage.removeItem(examStartKey);
+
+    // Exit fullscreen
+    if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+    }
+
+    // Navigate to results
+    window.location.replace("../result/result.html");
 }
+
 
 /* ---------- CUSTOM SUBMIT MODAL ---------- */
 
@@ -362,25 +387,12 @@ function createExitModal() {
     <div class="exit-modal-overlay">
       <div class="exit-modal-box">
         <div class="exit-modal-icon">⚠️</div>
-<<<<<<< HEAD
-        <h3>Leave the exam?</h3>
-        <p>If you leave now, your exam will be submitted immediately.</p>
 
-        <div class="exit-modal-buttons">
-          <button type="button" class="exit-stay-btn" id="exit-stay-btn">
-            Stay
-          </button>
-
-          <button type="button" class="exit-leave-btn" id="exit-leave-btn">
-            Leave & Submit
-          </button>
-=======
         <h3>Stay in the exam</h3>
         <p>Leaving the exam or exiting fullscreen will submit your attempt immediately.</p>
         <div class="exit-modal-buttons">
           <button type="button" class="exit-stay-btn" id="exit-stay-btn">Stay & Continue</button>
           <button type="button" class="exit-leave-btn" id="exit-leave-btn">Leave & Submit</button>
->>>>>>> d68d83ffa429dbb644aa71f73d90a6e1c068246f
         </div>
       </div>
     </div>
@@ -542,8 +554,7 @@ window.addEventListener("beforeunload", function (event) {
   event.returnValue = "";
 });
 
-<<<<<<< HEAD
-=======
+
 // If the page is actually unloading (refresh/close/path change confirmed),
 // submit the attempt so the single-try exam isn't lost.
 window.addEventListener("pagehide", function () {
@@ -644,7 +655,6 @@ document.addEventListener("keyup", function (event) {
   event.preventDefault();
 }, true);
 
->>>>>>> d68d83ffa429dbb644aa71f73d90a6e1c068246f
 /* ---------- START ---------- */
 
 buildPalette();

@@ -15,7 +15,8 @@ const user = users.find(function (u) {
 });
 
 if (!user || !user.attempts || user.attempts.length === 0) {
-  window.location.replace("../exam-intro/exam-intro.html");
+    window.location.replace("../exam-intro/exam-intro.html");
+    throw new Error("Exam result not found");
 }
 
 const latestAttempt = user.attempts[user.attempts.length - 1];
