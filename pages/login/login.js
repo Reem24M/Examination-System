@@ -115,7 +115,7 @@ document.getElementById("loginForm").addEventListener("submit", function (event)
   const user = findUser(email, password);
 
   if (!user) {
-    alert("Invalid email or password.");
+    setError("password", "Invalid email or password.");
     return;
   }
 
