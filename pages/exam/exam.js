@@ -35,15 +35,21 @@ if (!localStorage.getItem(examStartKey)) {
 }
 
 let timerInterval;
+let timerStarted = false;
 
 /* ---------- EXIT PROTECTION ---------- */
 
 let isSubmitting = false;
 let exitModalOpen = false;
+let confirmedLeave = false;
+let examStarted = false;
 
 /* ---------- TIMER FUNCTIONS ---------- */
 
 function startTimer() {
+  if (timerStarted) return;
+  timerStarted = true;
+
   updateTimerDisplay();
 
   timerInterval = setInterval(function () {
@@ -218,15 +224,6 @@ preBtn.addEventListener("click", () => {
 /* ---------- SUBMIT HANDLER ---------- */
 
 subBtn.addEventListener("click", () => {
-  const unansweredQuestions = questions.filter(
-    (question) => !userAnswers[question.id]
-  );
-
-  if (unansweredQuestions.length > 0) {
-    alert("Please answer all questions first.");
-    return;
-  }
-
   showSubmitModal();
 });
 
@@ -249,11 +246,15 @@ function finishExam() {
   });
 
   const currentUser = JSON.parse(sessionStorage.getItem("user"));
+<<<<<<< HEAD
 
   if (!currentUser) {
     alert("Please login first");
     return;
   }
+=======
+  if (!currentUser) return;
+>>>>>>> d68d83ffa429dbb644aa71f73d90a6e1c068246f
 
   const users = JSON.parse(localStorage.getItem("users")) || [];
 
@@ -261,29 +262,36 @@ function finishExam() {
     (user) => user.email.toLowerCase() === currentUser.email.toLowerCase()
   );
 
-  if (userIndex === -1) {
-    alert("User not found");
-    return;
-  }
+  if (userIndex === -1) return;
 
   const user = users[userIndex];
 
   user.attempts ||= [];
 
-  const result = {
-    examId: 1,
-    score: score,
-    totalQuestions: questions.length,
-    percentage: (score / questions.length) * 100,
-    isCompleted: true,
-    answers: userAnswers
-  };
+  const alreadySaved = user.attempts.some(
+    (attempt) => attempt.examId === 1 && attempt.isCompleted
+  );
 
-  user.attempts.push(result);
-  user.hasTakenExam = true;
+  if (!alreadySaved) {
+    const result = {
+      examId: 1,
+      score: score,
+      totalQuestions: questions.length,
+      percentage: (score / questions.length) * 100,
+      isCompleted: true,
+      answers: userAnswers
+    };
 
-  localStorage.setItem("users", JSON.stringify(users));
-  sessionStorage.setItem("user", JSON.stringify(user));
+    user.attempts.push(result);
+    user.hasTakenExam = true;
+
+    localStorage.setItem("users", JSON.stringify(users));
+    sessionStorage.setItem("user", JSON.stringify(user));
+  }
+
+  if (document.fullscreenElement) {
+    document.exitFullscreen().catch(() => {});
+  }
 
   localStorage.removeItem(examStartKey);
 
@@ -343,7 +351,7 @@ submitConfirmBtn.addEventListener("click", function () {
   finishExam();
 });
 
-/* ---------- CUSTOM EXIT MODAL (Back / Forward) ---------- */
+/* ---------- CUSTOM EXIT MODAL ---------- */
 
 function createExitModal() {
   const modal = document.createElement("div");
@@ -354,6 +362,7 @@ function createExitModal() {
     <div class="exit-modal-overlay">
       <div class="exit-modal-box">
         <div class="exit-modal-icon">⚠️</div>
+<<<<<<< HEAD
         <h3>Leave the exam?</h3>
         <p>If you leave now, your exam will be submitted immediately.</p>
 
@@ -365,6 +374,13 @@ function createExitModal() {
           <button type="button" class="exit-leave-btn" id="exit-leave-btn">
             Leave & Submit
           </button>
+=======
+        <h3>Stay in the exam</h3>
+        <p>Leaving the exam or exiting fullscreen will submit your attempt immediately.</p>
+        <div class="exit-modal-buttons">
+          <button type="button" class="exit-stay-btn" id="exit-stay-btn">Stay & Continue</button>
+          <button type="button" class="exit-leave-btn" id="exit-leave-btn">Leave & Submit</button>
+>>>>>>> d68d83ffa429dbb644aa71f73d90a6e1c068246f
         </div>
       </div>
     </div>
@@ -391,10 +407,13 @@ function hideExitModal() {
 
 exitStayBtn.addEventListener("click", function () {
   hideExitModal();
+  history.pushState(null, "", location.href);
+  requestExamFullscreen();
 });
 
 exitLeaveBtn.addEventListener("click", function () {
   hideExitModal();
+  confirmedLeave = true;
   finishExam();
 });
 
@@ -445,6 +464,61 @@ function showTimeUpModal() {
   }, 1000);
 }
 
+/* ---------- FULLSCREEN HELPERS ---------- */
+
+function requestExamFullscreen() {
+  const el = document.documentElement;
+  if (el.requestFullscreen) {
+    return el.requestFullscreen().catch(() => {});
+  } else if (el.webkitRequestFullscreen) {
+    el.webkitRequestFullscreen();
+    return Promise.resolve();
+  }
+  return Promise.resolve();
+}
+
+/* ---------- START MODAL WIRING ---------- */
+
+const startModal = document.getElementById("start-modal");
+const startConfirmBtn = document.getElementById("start-confirm-btn");
+
+startConfirmBtn.addEventListener("click", async function () {
+  // This click is the user gesture that unlocks fullscreen
+  await requestExamFullscreen();
+
+  startModal.style.display = "none";
+  examStarted = true;
+  startTimer();
+});
+
+/* ---------- AUTO-SUBMIT ON TAB SWITCH / PAGE HIDDEN ---------- */
+
+document.addEventListener("visibilitychange", () => {
+  if (isSubmitting || !examStarted) return;
+
+  if (document.hidden) {
+    confirmedLeave = true;
+    finishExam();
+  }
+});
+
+/* ---------- FULLSCREEN EXIT → EXIT MODAL ---------- */
+
+document.addEventListener("fullscreenchange", () => {
+  if (isSubmitting || !examStarted) return;
+  if (!document.fullscreenElement && !exitModalOpen) {
+    showExitModal();
+  }
+});
+
+/* ---------- WINDOW BLUR → AUTO-SUBMIT ---------- */
+
+window.addEventListener("blur", function () {
+  if (isSubmitting || !examStarted) return;
+  confirmedLeave = true;
+  finishExam();
+});
+
 /* ---------- INTERCEPT BACK / FORWARD ---------- */
 
 history.pushState(null, "", location.href);
@@ -462,17 +536,120 @@ window.addEventListener("popstate", function () {
 /* ---------- INTERCEPT RELOAD / CLOSE ---------- */
 
 window.addEventListener("beforeunload", function (event) {
-  if (isSubmitting) return;
+  if (isSubmitting || confirmedLeave) return;
 
   event.preventDefault();
   event.returnValue = "";
 });
 
+<<<<<<< HEAD
+=======
+// If the page is actually unloading (refresh/close/path change confirmed),
+// submit the attempt so the single-try exam isn't lost.
+window.addEventListener("pagehide", function () {
+  if (isSubmitting) return;
+
+  confirmedLeave = true;
+  submitOnExit();
+});
+
+function submitOnExit() {
+  let score = 0;
+  questions.forEach((question) => {
+    if (userAnswers[question.id] === question.correctAnswer) {
+      score++;
+    }
+  });
+
+  const currentUser = JSON.parse(sessionStorage.getItem("user"));
+  if (!currentUser) return;
+
+  const users = JSON.parse(localStorage.getItem("users")) || [];
+  const userIndex = users.findIndex(
+    (user) => user.email.toLowerCase() === currentUser.email.toLowerCase()
+  );
+  if (userIndex === -1) return;
+
+  const user = users[userIndex];
+  user.attempts ||= [];
+
+  const alreadySaved = user.attempts.some(
+    (attempt) => attempt.examId === 1 && attempt.isCompleted
+  );
+  if (alreadySaved) return;
+
+  user.attempts.push({
+    examId: 1,
+    score: score,
+    totalQuestions: questions.length,
+    percentage: (score / questions.length) * 100,
+    isCompleted: true,
+    answers: userAnswers
+  });
+  user.hasTakenExam = true;
+
+  localStorage.setItem("users", JSON.stringify(users));
+  sessionStorage.setItem("user", JSON.stringify(user));
+}
+
+/* ---------- BLOCK RIGHT CLICK & KEYBOARD ---------- */
+
+// Block right-click context menu everywhere on the exam page
+document.addEventListener("contextmenu", function (event) {
+  event.preventDefault();
+});
+
+// Block keyboard input + shortcuts.
+document.addEventListener("keydown", function (event) {
+  if (isSubmitting) return;
+
+  const key = event.key;
+
+  if (key === "Escape" || key === "Esc") {
+    event.preventDefault();
+    event.stopPropagation();
+    return;
+  }
+
+  if (event.metaKey) {
+    event.preventDefault();
+    event.stopPropagation();
+    return;
+  }
+
+  if (event.ctrlKey || event.altKey) {
+    event.preventDefault();
+    event.stopPropagation();
+    return;
+  }
+
+  event.preventDefault();
+  event.stopPropagation();
+}, true);
+
+document.addEventListener("keypress", function (event) {
+  if (isSubmitting) return;
+  event.preventDefault();
+}, true);
+
+document.addEventListener("keyup", function (event) {
+  if (isSubmitting) return;
+
+  if (event.key === "Escape" || event.key === "Esc" || event.metaKey) {
+    event.preventDefault();
+    event.stopPropagation();
+    return;
+  }
+
+  event.preventDefault();
+}, true);
+
+>>>>>>> d68d83ffa429dbb644aa71f73d90a6e1c068246f
 /* ---------- START ---------- */
 
 buildPalette();
 displayQuestion();
-startTimer();
+updateTimerDisplay();
 
 window.addEventListener("pageshow", function (event) {
   if (event.persisted) {

@@ -101,6 +101,63 @@
 
     </main>
 
+    <!-- START MODAL (blurs the exam content behind it) -->
+    <div id="start-modal" style="
+        position: fixed;
+        inset: 0;
+        z-index: 2000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        background: rgba(32, 33, 59, 0.55);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+    ">
+        <div class="submit-modal-box" style="max-width: 460px;">
+            <div class="submit-modal-icon">🚀</div>
+            <h3>Ready to start?</h3>
+
+            <p style="text-align: left; font-size: 0.82rem; line-height: 1.7; color: #55556A;">
+                Please read the following rules carefully before starting your exam:
+            </p>
+
+            <ul style="
+                text-align: left;
+                margin: 0 0 22px;
+                padding-left: 20px;
+                font-size: 0.82rem;
+                line-height: 1.8;
+                color: #55556A;
+            ">
+                <li>
+                    This exam can only be taken <strong>once</strong> — you cannot retake it.
+                </li>
+                <li>
+                    The exam runs in <strong>fullscreen</strong>. Exiting fullscreen will submit your attempt.
+                </li>
+                <li>
+                    <strong>Switching tabs</strong> or switching to another app/window will submit your attempt immediately.
+                </li>
+                <li>
+                    <strong>Refreshing, closing, or leaving</strong> the page will submit your attempt.
+                </li>
+                <li>
+                    <strong>Right-click</strong> and <strong>keyboard shortcuts</strong> are disabled during the exam.
+                </li>
+                <li>
+                    The timer starts as soon as you click start and runs for <strong>30 minutes</strong>. When time runs out, the exam is submitted automatically.
+                </li>
+            </ul>
+
+            <div class="submit-modal-buttons">
+                <button type="button" class="submit-confirm-btn" id="start-confirm-btn" style="flex: 1;">
+                    Click to start your exam
+                </button>
+            </div>
+        </div>
+    </div>
+
     <script src="../../js/questions.js"></script>
     <script src="./exam.js"></script>
 

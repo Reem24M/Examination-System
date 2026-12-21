@@ -80,6 +80,29 @@
 
   </main>
 
+   <!-- CONFIRM MODAL -->
+  <div class="modal-overlay" id="examModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-icon">⚠</div>
+
+      <h2 id="modalTitle">Are you sure?</h2>
+
+      <p class="modal-text">
+        You are about to start the exam. This exam can only be taken
+        <strong>once</strong> — you won't be able to retake it.
+      </p>
+
+      <div class="modal-actions">
+        <button type="button" class="modal-btn cancel" id="cancelExam">
+          Cancel
+        </button>
+        <button type="button" class="modal-btn confirm" id="confirmExam">
+          Yes, start exam
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script src="exam-intro.js"></script>
 </body>
 </html>
