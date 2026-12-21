@@ -53,13 +53,13 @@ document.querySelector(".score-circle").style.background =
 const message = document.getElementById("resultMessage");
 
 if (percentage >= 90) {
-  message.textContent = "Outstanding! You're a superstar! ✨";
+  message.textContent = "Outstanding! You're a superstar! ";
 } else if (percentage >= 70) {
-  message.textContent = "Amazing work! Keep it up! ✨";
+  message.textContent = "Amazing work! Keep it up! ";
 } else if (percentage >= 50) {
-  message.textContent = "Good effort! Keep practicing! 💪";
+  message.textContent = "Good effort! Keep practicing! ";
 } else {
-  message.textContent = "Don't give up! You can do better! 💜";
+  message.textContent = "Don't give up! You can do better! ";
 }
 
 const answersList = document.getElementById("answersList");

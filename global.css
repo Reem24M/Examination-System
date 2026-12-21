@@ -1,0 +1,46 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+
+:root {
+    --blue: #4565E8;
+    --dark-blue: #2947C8;
+
+    --cream: #FFF9E9;
+
+    --purple: #B83DDB;
+    --purple-dark: #7625C7;
+
+    --lime: #D6FF3F;
+
+    --ink: #20213B;
+    --gray: #858292;
+
+    --border: #E8E1D5;
+    --white: #FFFFFF;
+
+    --error: #E5484D;
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}

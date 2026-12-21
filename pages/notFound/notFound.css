@@ -1,19 +1,4 @@
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-:root {
-    --blue: #4565E8;
-    --dark-blue: #2947C8;
-    --cream: #FFF9E9;
-    --purple: #B83DDB;
-    --lime: #D6FF3F;
-    --ink: #20213B;
-}
-
 body {
     min-height: 100vh;
     background: var(--blue);
@@ -134,7 +119,7 @@ body {
     border-radius: 50%;
 }
 
-/* 404 Animation */
+/* 404 ANIMATION */
 
 .error-number {
     display: flex;
@@ -189,7 +174,7 @@ body {
     line-height: 1.8;
 }
 
-/* Home Button */
+/* HOME BUTTON */
 
 .home-btn {
     background: var(--lime);
@@ -224,7 +209,7 @@ body {
     color: #9995A0;
 }
 
-/* Decorative Stickers */
+/* DECORATIVE STICKERS */
 
 .sticker {
     position: absolute;
@@ -301,6 +286,8 @@ body {
     animation-delay: 1.3s;
 }
 
+/* ANIMATIONS */
+
 @keyframes float {
     0%, 100% {
         translate: 0 0;
@@ -333,10 +320,9 @@ body {
     }
 }
 
-/* Responsive */
+/* RESPONSIVE */
 
 @media (max-width: 600px) {
-
     .paper {
         padding: 35px 25px;
         min-height: 530px;

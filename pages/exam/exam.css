@@ -1,22 +1,11 @@
+
 :root {
-    --blue: #4E6FF0;
-    --blue-dark: #3455DC;
-    --cream: #FFFDEB;
-    --black: #242323;
-    --lime: #D6FF3F;
-    --purple: #8A45DC;
     --orange: #FF8A3D;
     --orange-dark: #E56F22;
 }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
 body {
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: 'DM Sans', sans-serif;
     overflow-x: hidden;
 }
 
@@ -31,9 +20,7 @@ body {
     overflow: hidden;
 }
 
-/* =========================
-   PAPER
-========================= */
+/* PAPER */
 
 .paper {
     width: 100%;
@@ -64,6 +51,7 @@ body {
 }
 
 /* HEADER */
+
 .paper-header {
     display: flex;
     justify-content: space-between;
@@ -74,7 +62,7 @@ body {
 .logo {
     font-size: 1.5rem;
     font-weight: 900;
-    color: var(--black);
+    color: var(--ink);
     letter-spacing: -2px;
 }
 
@@ -90,9 +78,7 @@ body {
     font-weight: 900;
 }
 
-/* =========================
-   LAYOUT (question + palette)
-========================= */
+/* LAYOUT */
 
 .exam-layout {
     display: flex;
@@ -106,6 +92,7 @@ body {
 }
 
 /* QUESTION */
+
 .question-meta {
     display: flex;
     justify-content: space-between;
@@ -129,7 +116,7 @@ body {
 
 .time.time-danger {
     background: #FFE5E5;
-    color: #E5484D;
+    color: var(--error);
     animation: timePulse 1s ease-in-out infinite;
 }
 
@@ -137,6 +124,7 @@ body {
     0%, 100% {
         transform: scale(1);
     }
+
     50% {
         transform: scale(1.08);
     }
@@ -145,7 +133,7 @@ body {
 .question-section h2 {
     font-size: 1.05rem;
     line-height: 1.35;
-    color: var(--black);
+    color: var(--ink);
     margin-bottom: 5px;
 }
 
@@ -156,6 +144,7 @@ body {
 }
 
 /* ANSWERS */
+
 .answers {
     display: flex;
     flex-direction: column;
@@ -203,7 +192,7 @@ body {
 .answer:has(input:checked) {
     background: #F2ECFF;
     border-color: var(--purple);
-    box-shadow: 0 0 0 2px rgba(138,69,220,.08);
+    box-shadow: 0 0 0 2px rgba(184,61,219,.08);
 }
 
 .answer:has(input:checked) .answer-letter {
@@ -211,7 +200,8 @@ body {
     color: white;
 }
 
-/* MARK BUTTON (orange) */
+/* MARK BUTTON */
+
 .mark-btn {
     width: 100%;
     margin-top: 12px;
@@ -238,6 +228,7 @@ body {
 }
 
 /* FOOTER */
+
 .paper-footer {
     display: flex;
     justify-content: space-between;
@@ -260,7 +251,7 @@ body {
     border-radius: 12px;
     font-size: 1.5rem;
     font-weight: bold;
-    color: var(--black);
+    color: var(--ink);
     cursor: pointer;
     transition: .3s;
     display: flex;
@@ -275,7 +266,7 @@ body {
     border-radius: 12px;
     font-size: 1rem;
     font-weight: 800;
-    color: var(--black);
+    color: var(--ink);
     cursor: pointer;
     transition: .3s;
     min-width: 170px;
@@ -311,9 +302,7 @@ body {
     transform: none;
 }
 
-/* =========================
-   PALETTE
-========================= */
+/* PALETTE */
 
 .palette {
     width: 200px;
@@ -345,7 +334,7 @@ body {
     border-radius: 7px;
     font-size: .7rem;
     font-weight: 800;
-    color: var(--black);
+    color: var(--ink);
     cursor: pointer;
     transition: .2s ease;
 }
@@ -358,7 +347,7 @@ body {
 .palette-btn.answered {
     background: var(--lime);
     border-color: var(--lime);
-    color: var(--black);
+    color: var(--ink);
 }
 
 .palette-btn.marked {
@@ -396,13 +385,19 @@ body {
     display: inline-block;
 }
 
-.dot-answered { background: var(--lime); }
-.dot-marked { background: var(--orange); }
-.dot-empty { background: #EAE6D8; }
+.dot-answered {
+    background: var(--lime);
+}
 
-/* =========================
-   STICKERS & DECORATIONS
-========================= */
+.dot-marked {
+    background: var(--orange);
+}
+
+.dot-empty {
+    background: #EAE6D8;
+}
+
+/* STICKERS & DECORATIONS */
 
 .sticker {
     position: absolute;
@@ -417,15 +412,20 @@ body {
 .sticker-top {
     top: 12%;
     right: 8%;
-    background: var(--black);
+    background: var(--ink);
     color: var(--lime);
     transform: rotate(12deg);
     border-radius: 50% 50% 8px 8px;
     animation: stickerFloat 4s ease-in-out infinite;
 }
 
-.sticker-top span { display: block; }
-.sticker-top strong { color: white; }
+.sticker-top span {
+    display: block;
+}
+
+.sticker-top strong {
+    color: white;
+}
 
 .sticker-left {
     bottom: 28%;
@@ -437,7 +437,10 @@ body {
     animation: stickerFloat 5s ease-in-out infinite reverse;
 }
 
-.sticker-left strong { display: block; color: white; }
+.sticker-left strong {
+    display: block;
+    color: white;
+}
 
 .sticker-right {
     top: 42%;
@@ -455,7 +458,9 @@ body {
     z-index: 1;
 }
 
-.star { font-size: 3rem; }
+.star {
+    font-size: 3rem;
+}
 
 .star-one {
     top: 15%;
@@ -510,15 +515,14 @@ body {
     letter-spacing: 3px;
 }
 
-/* =========================
-   ANIMATIONS
-========================= */
+/* ANIMATIONS */
 
 @keyframes paperEntrance {
     from {
         opacity: 0;
         transform: translateY(35px) rotate(0deg);
     }
+
     to {
         opacity: 1;
         transform: translateY(0) rotate(0deg);
@@ -526,31 +530,48 @@ body {
 }
 
 @keyframes floating {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-20px); }
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
 }
 
 @keyframes stickerFloat {
-    0%, 100% { translate: 0 0; }
-    50% { translate: 0 -13px; }
+    0%, 100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -13px;
+    }
 }
 
 @keyframes stickerRotate {
-    0%, 100% { rotate: -8deg; }
-    50% { rotate: 8deg; }
+    0%, 100% {
+        rotate: -8deg;
+    }
+
+    50% {
+        rotate: 8deg;
+    }
 }
 
 @keyframes spin {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
 }
 
-/* =========================
-   RESPONSIVE
-========================= */
+/* RESPONSIVE */
 
 @media (max-width: 760px) {
-
     .page {
         padding: 35px 15px;
     }
@@ -567,9 +588,8 @@ body {
         font-size: 1.4rem;
     }
 
-    /* palette goes ABOVE the question */
     .exam-layout {
-        flex-direction: column-reverse;
+        flex-direction: column;
         align-items: stretch;
         gap: 18px;
     }
@@ -618,23 +638,19 @@ body {
 }
 
 @media (max-width: 480px) {
-
     .palette-grid {
         grid-template-columns: repeat(5, 1fr);
     }
 }
 
 @media (max-width: 380px) {
-
     .exam-tag {
         font-size: .55rem;
         padding: 6px 9px;
     }
 }
 
-/* =========================
-   EXIT MODAL
-========================= */
+/* EXIT MODAL */
 
 #exit-modal {
     display: none;
@@ -674,7 +690,7 @@ body {
 .exit-modal-box h3 {
     font-size: 1.3rem;
     font-weight: 900;
-    color: var(--black);
+    color: var(--ink);
     margin-bottom: 10px;
 }
 
@@ -704,7 +720,7 @@ body {
 
 .exit-stay-btn {
     background: var(--lime);
-    color: var(--black);
+    color: var(--ink);
 }
 
 .exit-stay-btn:hover {
@@ -714,17 +730,15 @@ body {
 
 .exit-leave-btn {
     background: #FFE5E5;
-    color: #E5484D;
+    color: var(--error);
 }
 
 .exit-leave-btn:hover {
-    background: #E5484D;
+    background: var(--error);
     color: white;
 }
 
-/* =========================
-   SUBMIT MODAL
-========================= */
+/* SUBMIT MODAL */
 
 #submit-modal {
     display: none;
@@ -764,7 +778,7 @@ body {
 .submit-modal-box h3 {
     font-size: 1.3rem;
     font-weight: 900;
-    color: var(--black);
+    color: var(--ink);
     margin-bottom: 10px;
 }
 
@@ -799,12 +813,12 @@ body {
 
 .submit-cancel-btn:hover {
     background: #D6D1BE;
-    color: var(--black);
+    color: var(--ink);
 }
 
 .submit-confirm-btn {
     background: var(--lime);
-    color: var(--black);
+    color: var(--ink);
 }
 
 .submit-confirm-btn:hover {
@@ -812,20 +826,7 @@ body {
     color: white;
 }
 
-@keyframes modalPop {
-    from {
-        opacity: 0;
-        transform: scale(0.92);
-    }
-    to {
-        opacity: 1;
-        transform: scale(1);
-    }
-}
-
-/* =========================
-   TIME UP MODAL
-========================= */
+/* TIME UP MODAL */
 
 #timeup-modal {
     display: none;
@@ -865,7 +866,7 @@ body {
 .timeup-modal-box h3 {
     font-size: 1.3rem;
     font-weight: 900;
-    color: var(--black);
+    color: var(--ink);
     margin-bottom: 10px;
 }
 
@@ -884,10 +885,23 @@ body {
     animation: countPulse 1s ease-in-out infinite;
 }
 
+@keyframes modalPop {
+    from {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
 @keyframes countPulse {
     0%, 100% {
         transform: scale(1);
     }
+
     50% {
         transform: scale(1.15);
     }
