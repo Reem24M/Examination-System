@@ -1,4 +1,8 @@
 
+/* =========================
+   GENERAL
+========================= */
+
 body {
     min-height: 100vh;
     background: var(--blue);
@@ -18,6 +22,10 @@ body {
     position: relative;
     padding: 30px 20px;
 }
+
+/* =========================
+   PAPER
+========================= */
 
 .paper {
     width: min(650px, 90vw);
@@ -66,6 +74,10 @@ body {
     z-index: 2;
 }
 
+/* =========================
+   NAVBAR
+========================= */
+
 .navbar {
     display: flex;
     align-items: center;
@@ -93,6 +105,10 @@ body {
     color: #777;
 }
 
+/* =========================
+   MAIN CONTENT
+========================= */
+
 .main-content {
     text-align: center;
     padding: 35px 10px 15px;
@@ -119,7 +135,9 @@ body {
     border-radius: 50%;
 }
 
-/* 404 ANIMATION */
+/* =========================
+   404 ANIMATION
+========================= */
 
 .error-number {
     display: flex;
@@ -174,7 +192,9 @@ body {
     line-height: 1.8;
 }
 
-/* HOME BUTTON */
+/* =========================
+   HOME BUTTON
+========================= */
 
 .home-btn {
     background: var(--lime);
@@ -209,7 +229,9 @@ body {
     color: #9995A0;
 }
 
-/* DECORATIVE STICKERS */
+/* =========================
+   DECORATIVE STICKERS
+========================= */
 
 .sticker {
     position: absolute;
@@ -286,7 +308,9 @@ body {
     animation-delay: 1.3s;
 }
 
-/* ANIMATIONS */
+/* =========================
+   ANIMATIONS
+========================= */
 
 @keyframes float {
     0%, 100% {
@@ -320,7 +344,9 @@ body {
     }
 }
 
-/* RESPONSIVE */
+/* =========================
+   RESPONSIVE
+========================= */
 
 @media (max-width: 600px) {
     .paper {
@@ -365,4 +391,145 @@ body {
     .edition {
         font-size: 7px;
     }
+}
+
+/* =========================
+   DARK MODE
+========================= */
+
+/* Background */
+
+[data-theme="dark"] body {
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(69, 101, 232, 0.18),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 85% 80%,
+            rgba(184, 61, 219, 0.12),
+            transparent 30%
+        ),
+        linear-gradient(
+            135deg,
+            #050B25,
+            #080F2C,
+            #101D49
+        );
+}
+
+/* Paper + Blue Stroke */
+
+[data-theme="dark"] .paper {
+    background: #4565E8;
+    position: relative;
+    isolation: isolate;
+    box-shadow: 12px 14px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* Inner paper layer */
+
+[data-theme="dark"] .paper::before {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    background: #101D49;
+    clip-path: inherit;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Navbar */
+
+[data-theme="dark"] .navbar {
+    border-bottom-color: rgba(197, 205, 224, 0.2);
+}
+
+[data-theme="dark"] .logo {
+    color: #FFFFFF;
+}
+
+[data-theme="dark"] .logo span {
+    color: #B83DDB;
+}
+
+[data-theme="dark"] .edition {
+    color: #AAB6D1;
+}
+
+/* Label */
+
+[data-theme="dark"] .small-label {
+    background: rgba(184, 61, 219, 0.15);
+    color: #D9A1F0;
+}
+
+[data-theme="dark"] .label-dot {
+    background: #B83DDB;
+}
+
+/* Error Number */
+
+[data-theme="dark"] .error-number {
+    color: #B83DDB;
+}
+
+[data-theme="dark"] .error-number span:nth-child(2) {
+    color: #4565E8;
+}
+
+/* Text */
+
+[data-theme="dark"] .main-content h1 {
+    color: #FFFFFF;
+}
+
+[data-theme="dark"] .description {
+    color: #C5CDE0;
+}
+
+[data-theme="dark"] .bottom-note {
+    color: #8F9BB9;
+}
+
+/* Home Button */
+
+[data-theme="dark"] .home-btn {
+    background: #D6FF3F;
+    border-color: #D6FF3F;
+    color: #101D49;
+    box-shadow: 5px 5px 0 #4565E8;
+}
+
+[data-theme="dark"] .home-btn:hover {
+    box-shadow: 2px 2px 0 #4565E8;
+}
+
+/* Stickers */
+
+[data-theme="dark"] .sticker-star {
+    background: #D6FF3F;
+    color: #101D49;
+}
+
+[data-theme="dark"] .sticker-smile {
+    background: #FFB8C8;
+    color: #101D49;
+}
+
+[data-theme="dark"] .sticker-sparkle {
+    color: #B83DDB;
+}
+
+/* Tape */
+
+[data-theme="dark"] .tape {
+    background: rgba(214, 255, 63, 0.75);
+}
+
+/* Outside Stars */
+
+[data-theme="dark"] .outside-star {
+    color: #D6FF3F;
 }
